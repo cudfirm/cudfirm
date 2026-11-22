@@ -1,9 +1,9 @@
 /**
- * netlify/edge-functions/blog-meta.js
+ * functions/blog.html.js  (Cloudflare Pages Function)
  *
  * WhatsApp, Facebook, X and LinkedIn read the <meta> tags of a page WITHOUT running JavaScript, so a
  * shared link like  blog.html?post=my-post  would always show the generic blog preview.
- * This edge function runs on Netlify just before blog.html is served: for ?post=<slug> it looks the
+ * This Pages Function runs on Cloudflare just before blog.html is served: for ?post=<slug> it looks the
  * published post up in Supabase (public anon key, published rows only — same as the page itself)
  * and rewrites the title, description and share-image tags in the HTML.
  *
@@ -12,7 +12,7 @@
  */
 const SUPABASE_URL = "https://wefncrkzugezvduzejzf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dC3QHBaoJ7qb2jJUGXepsA_uKeQtofO"; // public (publishable) key, already shipped in js/supabase.js
-const SITE = "https://cudfirm.netlify.app";
+const SITE = "https://cudfirm.pages.dev";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -25,7 +25,7 @@ function absoluteImage(src, origin) {
   return "";
 }
 
-export function injectMeta(html, post, origin) {
+function injectMeta(html, post, origin) {
   const title = esc(`${post.title} | CUDFIRM Blog & Resources`);
   const desc = esc(post.summary || "Read this on the CUDFIRM Blog & Resources.");
   const url = esc(`${SITE}/blog.html?post=${encodeURIComponent(post.slug)}`);
@@ -49,12 +49,21 @@ export function injectMeta(html, post, origin) {
   return html.replace(/<\/head>/i, `${extra}</head>`);
 }
 
-export default async (request, context) => {
+async function handle(context) {
+  const { request, env } = context;
   const url = new URL(request.url);
   const slug = (url.searchParams.get("post") || "").trim();
-  if (!slug || slug.length > 120 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return context.next();
 
-  const response = await context.next();
+  // Always fetch the static page first. Pages serves /blog.html at /blog (308), so fetch the clean path.
+  const assetUrl = new URL("/blog", url.origin);
+  let response = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET", headers: request.headers }));
+  if (response.status >= 300 && response.status < 400) {
+    const loc = response.headers.get("location");
+    if (loc) response = await env.ASSETS.fetch(new Request(new URL(loc, url.origin).toString(), { method: "GET", headers: request.headers }));
+  }
+
+  if (!slug || slug.length > 120 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return response;
+
   try {
     if (!(response.headers.get("content-type") || "").includes("text/html")) return response;
     const ctrl = new AbortController();
@@ -73,6 +82,7 @@ export default async (request, context) => {
   } catch (e) {
     return response;
   }
-};
+}
 
-export const config = { path: ["/blog.html", "/blog"] };
+export const onRequestGet = handle;
+export const onRequestHead = handle;

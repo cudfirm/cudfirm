@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /portfolio/
-Sitemap: https://cudfirm.netlify.app/sitemap.xml
+Sitemap: https://cudfirm.pages.dev/sitemap.xml

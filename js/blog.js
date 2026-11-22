@@ -14,7 +14,7 @@
   "use strict";
 
   var PAGE_SIZE = 8;
-  var SITE = "https://cudfirm.netlify.app";
+  var SITE = "https://cudfirm.pages.dev";
   var TYPE_LABELS = {
     article: "Article", news: "Tech news", guide: "Guide", tutorial: "Tutorial", tool: "Tool / platform",
     case_study: "Case study", announcement: "Announcement", external: "External resource", sponsored: "Sponsored"

@@ -2090,7 +2090,7 @@ function initServiceFinder() {
   if (!grid) return;
 
   const portfolioItems = [
-    { name:'CUDFIRM Group Site', type:'Multi-Page Business', img:'https://placehold.co/300x200/0B3D2E/C8922A?text=CUDFIRM', link:'https://cudfirm.netlify.app', tags:['Business','Live Site'], search:'cudfirm business multi page' },
+    { name:'CUDFIRM Group Site', type:'Multi-Page Business', img:'https://placehold.co/300x200/0B3D2E/C8922A?text=CUDFIRM', link:'https://cudfirm.pages.dev', tags:['Business','Live Site'], search:'cudfirm business multi page' },
     { name:'Barber Shop Landing Page', type:'Landing Page Demo', img:'https://placehold.co/300x200/1A6B4A/fff?text=Barber+Shop', link:'#', tags:['Barber','Landing Page','Demo'], search:'barber salon hair landing page' },
     { name:'Fashion Designer Portfolio', type:'Portfolio Site Demo', img:'https://placehold.co/300x200/C8922A/fff?text=Fashion+Portfolio', link:'#', tags:['Fashion','Portfolio','Demo'], search:'fashion designer adire clothing portfolio' },
     { name:'Food Vendor Site', type:'Landing Page Demo', img:'https://placehold.co/300x200/E8B84B/0B3D2E?text=Food+Vendor', link:'#', tags:['Food','Catering','Demo'], search:'food vendor catering restaurant delivery' },

@@ -1,4 +1,4 @@
-# Honoured by Netlify and Cloudflare static assets. Keeps the service worker and manifest fresh so site updates never get stuck behind a cache.
+# Cloudflare Pages static headers. Keeps the service worker and manifest fresh so site updates never get stuck behind a cache.
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /

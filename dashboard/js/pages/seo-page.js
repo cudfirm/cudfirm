@@ -38,6 +38,6 @@ const SeoPageConfig = {
         { value: "noindex, nofollow", label: "No Index, No Follow" },
       ],
     },
-    { key: "canonical_url", label: "Canonical URL", type: "url", maxLength: 300, placeholder: "https://cudfirm.netlify.app" },
+    { key: "canonical_url", label: "Canonical URL", type: "url", maxLength: 300, placeholder: "https://cudfirm.pages.dev" },
   ],
 };

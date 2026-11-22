@@ -18,7 +18,7 @@ const NAV_TIMEOUT_MS = 4500;
 
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const CDN_HOSTS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
-const BYPASS_PREFIXES = ["dashboard/", "account/", "supabase/", "netlify/", ".netlify/", "api/"];
+const BYPASS_PREFIXES = ["dashboard/", "account/", "supabase/", "functions/", "api/"];
 
 /* Small, tolerant precache: the shell needed to open the app with no connection. A missing file never blocks install. */
 const PRECACHE = [

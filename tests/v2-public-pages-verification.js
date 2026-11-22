@@ -30,7 +30,7 @@ check(/blog\.html/.test(read("dashboard/js/layout.js")) && /blog\.html/.test(rea
 check(fs.existsSync(path.join(root, "dashboard/blog.html")) && fs.existsSync(path.join(root, "dashboard/js/pages/blog-page.js")), "dashboard blog page missing");
 
 // Edge function + dark theme files.
-check(fs.existsSync(path.join(root, "netlify/edge-functions/blog-meta.js")) && /export const config/.test(read("netlify/edge-functions/blog-meta.js")), "blog-meta edge function missing or has no config");
+check(fs.existsSync(path.join(root, "functions/blog.html.js")) && /export const onRequestGet/.test(read("functions/blog.html.js")), "blog-meta Pages Function (functions/blog.html.js) missing or has no onRequestGet");
 check(fs.existsSync(path.join(root, "dashboard/css/dashboard-dark.css")), "dashboard dark stylesheet missing");
 
 // Removals must not leave dangling references.
