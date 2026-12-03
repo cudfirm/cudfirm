@@ -70,7 +70,7 @@
     if (!card) {
       var col = form.closest(".col-12.col-lg-8") || form.parentElement;
       card = el("div", { id: "portalContactCard",
-        style: "margin-top:1rem;padding:1rem 1.1rem;border:1px solid #D9D3C7;border-radius:18px;background:#FAFAF8;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;font-size:.88rem;color:#3E4A42" });
+        style: "margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--lx-line);border-radius:18px;background:var(--lx-surface);display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;font-size:.88rem;color:var(--lx-ink-2)" });
       col.appendChild(card);
     }
     card.dataset.sig = sig();
@@ -80,7 +80,7 @@
       : acct.status === "staff" ? "You are signed in as CUDFIRM staff."
       : "Already a client? Log in to follow your project, share files and message us. An account is optional.";
     var a = el("a", { href: acct.status === "out" ? PORTAL : target(),
-      style: "font-weight:700;color:#0B3D2E;text-decoration:none;border:1.5px solid #0B3D2E;border-radius:999px;padding:.55rem 1.1rem;min-height:40px;display:inline-flex;align-items:center" });
+      style: "font-weight:700;color:var(--lx-ink);text-decoration:none;border:1.5px solid var(--lx-line-strong);border-radius:999px;padding:.55rem 1.1rem;min-height:40px;display:inline-flex;align-items:center" });
     a.textContent = acct.status === "out" ? "Log in / Sign up" : (acct.status === "staff" ? "Open dashboard" : "Open my portal");
     card.appendChild(t); card.appendChild(a);
   }

@@ -10,7 +10,7 @@
  * To ship a new version of the site you do not need to change anything here: network-first means
  * visitors get new files on their next load. Bump VERSION only to force-clear old caches.
  */
-const VERSION = "v1";
+const VERSION = "v3-luxe";
 const SHELL = "cudfirm-shell-" + VERSION;
 const RUNTIME = "cudfirm-runtime-" + VERSION;
 const RUNTIME_MAX = 150;
@@ -23,7 +23,7 @@ const BYPASS_PREFIXES = ["dashboard/", "account/", "supabase/", "functions/", "a
 /* Small, tolerant precache: the shell needed to open the app with no connection. A missing file never blocks install. */
 const PRECACHE = [
   "offline.html", "manifest.webmanifest",
-  "css/app-shell.css", "js/pwa.js", "js/app-shell.js",
+  "css/luxe-tokens.css", "css/luxe-theme.css", "css/app-shell.css", "js/pwa.js", "js/app-shell.js",
   "img/icon-192.png", "img/icon-512.png", "img/cudfirm.webp"
 ];
 

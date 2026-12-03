@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="css/luxe-tokens.css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no, viewport-fit=cover" />
   <title>Thank You — CUDFIRM</title>
@@ -20,7 +21,8 @@
        .btn-hero-primary/.btn-hero-secondary) so this page matches the
        CUDFIRM design without duplicating it. -->
   <link rel="stylesheet" href="css/styles.css" />
-  <meta name="theme-color" content="#0B3D2E" />
+  <meta name="theme-color" content="#282726" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -51,14 +53,14 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      background: var(--n-gold);
-      color: var(--n-charcoal);
+      background: var(--lx-btn);
+      color: var(--lx-btn-ink);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 2rem;
       margin: 0 auto 1.25rem;
-      box-shadow: 0 6px 20px rgba(200, 146, 42, 0.4);
+      box-shadow: 0 6px 20px rgba(var(--lx-gold-rgb), 0.4);
     }
 
     .ty-hero .hero-title { font-size: 2rem; }
@@ -112,12 +114,12 @@
     }
     .ty-nav-btn i {
       font-size: 1.3rem;
-      color: var(--n-gold);
+      color: var(--lx-gold-ink);
     }
     .ty-nav-btn:hover {
       transform: translateY(-2px);
-      border-color: var(--n-gold);
-      box-shadow: 0 8px 20px rgba(12, 17, 8, 0.1);
+      border-color: var(--lx-gold-deep);
+      box-shadow: 0 8px 20px rgba(var(--lx-shadow-rgb), 0.18);
       color: var(--text-color);
     }
 
@@ -135,6 +137,7 @@
     }
   </style>
   <link rel="stylesheet" href="css/emerald-pages.css" />
+  <link rel="stylesheet" href="css/luxe-theme.css" />
 </head>
 <body>
 

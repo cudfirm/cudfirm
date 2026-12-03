@@ -1,0 +1,265 @@
+/* =====================================================================
+   CUDFIRM — LUXE COLOUR TOKENS  (v2: charcoal bevel cards + every gold shade)
+   Single source of truth for the public-site palette. Loaded FIRST on every
+   public page. Every hex below was sampled pixel-by-pixel from the three
+   reference images (nothing guessed):
+
+   IMG 1  black + gold coffee packaging (LIGHT theme)
+     backdrop greys  #888685 #716E6C #5E5C5B #4D4C4B
+     product blacks  #050404 #141312 #1F1E1D #282726 #323131 #3F3E3D   envelope #2D2D2D
+     golds           #F3E6D2 #E6D0AC #D7C8B0 #CBB48F #B59B7A #B39976 #977D5C #927754
+                     #755A3B (cup ring)  #644B37 (cap bronze)  #533E27 (gold in shadow)
+     silver lid      #C0BEBF #ABABAA
+   IMG 2  LUXURY UI COLORS board (DARK theme)
+     page #080808 / vignette #1A1917   card #171614 / inner #100F0D / deep #060503
+     rim #51504E  divider #363533  outline #998F83 #AD9C8C
+     gold text #D9B78C #E6C29E #EFDDB7   cream text #F6EED8 #E9DFC9
+     gold card #C9A268 #B68F54 #A07B45 #79582B (frame #694519 #5A3C18)
+     button #D7B071 -> #A17A44   light-gold card #DBBE94 -> #AA8A61   ink on gold #0A0000 #160000
+   IMG 3  Dark Mode card (bevel reference)
+     canvas #131419 #101116   card #15161A #18191D #1C1C1E   tile #1A1B1E
+     bevel highlight #57524E #4D4844 (warm) #3D3D3F (tile)   bevel shadow #05060A #0C0D11
+     warm glow #3C3430 #312C29 #2B2726   heading #FFFEFA   body #E9E8E5   moon #E0D0C1
+   ===================================================================== */
+
+:root {
+  /* ---- canvas (page background) and the near-black text that sits directly on it ---- */
+  --lx-canvas:      #888685;
+  --lx-canvas-2:    #716E6C;
+  --lx-canvas-ink:  #050404;
+  --lx-canvas-ink-2:#141312;
+  --lx-canvas-ink-muted:#1F1E1D;
+  --lx-canvas-accent:#050404;
+
+  /* ---- charcoal card ladder ---- */
+  --lx-surface:     #282726;   /* card body */
+  --lx-surface-top: #323131;   /* card top-left highlight stop */
+  --lx-surface-low: #1F1E1D;   /* card bottom-right stop */
+  --lx-surface-2:   #141312;   /* inset: inputs, wells */
+  --lx-surface-3:   #323131;   /* chips, nested blocks */
+  --lx-surface-hi:  #3F3E3D;   /* hover / raised */
+  --lx-rim:         #4D4C4B;
+
+  /* ---- dark panels (nav pill, hero, dock) ---- */
+  --lx-panel:       #1F1E1D;
+  --lx-panel-2:     #141312;
+  --lx-panel-3:     #323131;
+  --lx-panel-deep:  #050404;
+  --lx-black:       #050404;
+
+  /* ---- text on charcoal ---- */
+  --lx-ink:         #F3E6D2;   /* headings   (on #282726 = 12.1:1) */
+  --lx-ink-2:       #D7C8B0;   /* body       (on #282726 =  9.1:1) */
+  --lx-ink-muted:   #C0BEBF;   /* secondary  (on #282726 =  8.0:1) */
+  --lx-cream:       #F3E6D2;
+  --lx-pearl:       #C0BEBF;
+  --lx-on-panel:    #F3E6D2;
+  --lx-on-panel-2:  #D7C8B0;
+  --lx-on-panel-muted: #C0BEBF;
+  --lx-on-gold:     #141312;   /* text printed on gold fills (on #CBB48F = 9.3:1) */
+
+  /* ---- every gold shade ---- */
+  --lx-gold:        #CBB48F;
+  --lx-gold-hi:     #E6D0AC;
+  --lx-gold-pale:   #F3E6D2;
+  --lx-gold-mid:    #B39976;
+  --lx-gold-deep:   #927754;
+  --lx-gold-bronze: #755A3B;
+  --lx-gold-dark:   #533E27;
+  --lx-gold-ink:    #CBB48F;   /* gold text/icons on charcoal (on #282726 = 7.4:1) */
+  --lx-gold-on-panel: #CBB48F;
+
+  /* ---- lines + bevel edges ---- */
+  --lx-line:        #4D4C4B;
+  --lx-line-strong: #927754;
+  --lx-line-panel:  #927754;
+  --lx-edge:        #4D4C4B;
+  --lx-edge-hi:     #5E5C5B;
+  --lx-edge-lo:     #050404;
+  --lx-edge-gold:   #755A3B;
+
+  /* ---- gradients ---- */
+  --lx-card-bg:     linear-gradient(160deg, #323131 0%, #282726 55%, #1F1E1D 100%);
+  --lx-inset-bg:    linear-gradient(180deg, #050404 0%, #141312 100%);
+  --lx-btn:         linear-gradient(135deg, #E6D0AC 0%, #CBB48F 55%, #B39976 100%);
+  --lx-btn-ink:     #141312;
+  --lx-btn-dark:    linear-gradient(135deg, #323131 0%, #1F1E1D 100%);
+  --lx-btn-dark-ink:#F3E6D2;
+  --lx-gold-card:   linear-gradient(135deg, #E6D0AC 0%, #CBB48F 55%, #B39976 100%);
+  --lx-gold-card-ink: #141312;
+  --lx-gold-frame:  #755A3B;
+  --lx-accent-card: linear-gradient(160deg, #E6D0AC 0%, #CBB48F 100%);
+  --lx-accent-card-ink: #141312;
+  --lx-tex:
+    radial-gradient(circle at 90% 0%, rgba(203,180,143,.20) 0, transparent 42%),
+    linear-gradient(135deg, #323131 0%, #282726 52%, #1F1E1D 100%);
+
+  /* ---- bevel / depth recipes ---- */
+  --lx-bevel:
+    inset 0 1px 0 var(--lx-edge-hi), inset 0 -1px 0 var(--lx-edge-lo),
+    inset 1px 0 0 rgba(243,230,210,.05), inset -1px 0 0 rgba(5,4,4,.4),
+    0 14px 26px -12px rgba(5,4,4,.65), 0 2px 5px rgba(5,4,4,.35);
+  --lx-bevel-sm:
+    inset 0 1px 0 var(--lx-edge-hi), inset 0 -1px 0 var(--lx-edge-lo),
+    0 6px 14px -6px rgba(5,4,4,.6), 0 1px 3px rgba(5,4,4,.35);
+  --lx-inset:
+    inset 0 2px 6px rgba(5,4,4,.7), inset 0 -1px 0 rgba(203,180,143,.16),
+    0 1px 0 rgba(203,180,143,.12);
+  --lx-gold-bevel:
+    inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(83,62,39,.55),
+    0 6px 14px -6px rgba(5,4,4,.65), 0 1px 3px rgba(5,4,4,.4);
+  --lx-gold-glow: 0 0 0 1px rgba(203,180,143,.35), 0 8px 22px -8px rgba(203,180,143,.45);
+
+  /* ---- rgb triplets for alpha use ---- */
+  --lx-gold-rgb:     203,180,143;
+  --lx-panel-rgb:    31,30,29;
+  --lx-ink-rgb:      243,230,210;
+  --lx-surface-rgb:  40,39,38;
+  --lx-on-panel-rgb: 243,230,210;
+  --lx-shadow-rgb:   5,4,4;
+
+  --lx-shadow-sm: 0 6px 14px -6px rgba(5,4,4,.6), 0 1px 3px rgba(5,4,4,.35);
+  --lx-shadow-md: 0 14px 26px -12px rgba(5,4,4,.65), 0 2px 5px rgba(5,4,4,.35);
+  --lx-shadow-gold: 0 4px 16px rgba(203,180,143,.35);
+
+  /* ---- "paper" surfaces (always light, always dark ink: terms pages) ---- */
+  --lx-paper:        #D7C8B0;
+  --lx-paper-ink:    #141312;
+  --lx-paper-ink-2:  #282726;
+  --lx-paper-muted:  #4D4C4B;
+  --lx-paper-line:   #B39976;
+
+  /* ---- blog (Tailwind) brand colours as rgb triplets ---- */
+  --lx-brand-bg-rgb:     136,134,133;
+  --lx-brand-dark-rgb:   31,30,29;
+  --lx-brand-accent-rgb: 203,180,143;
+  --lx-brand-sec-rgb:    77,76,75;
+  --lx-brand-text-rgb:   20,19,18;
+  --lx-hover-solid:      #4D4C4B;
+
+  --lx-meta: #1F1E1D;
+
+  /* ================== legacy token names (retargeted) ================== */
+  --n-forest:        var(--lx-panel);
+  --n-jade:          var(--lx-panel-3);
+  --n-sage:          var(--lx-ink-muted);
+  --n-mist:          var(--lx-surface-3);
+  --n-gold:          var(--lx-gold);
+  --n-gold-light:    var(--lx-gold-hi);
+  --n-gold-pale:     var(--lx-surface-2);
+  --n-cream:         var(--lx-canvas);
+  --n-white:         var(--lx-surface);
+  --n-black:         var(--lx-black);
+  --n-charcoal:      var(--lx-ink);
+  --n-body:          var(--lx-ink-2);
+  --n-muted:         var(--lx-ink-muted);
+  --n-border:        var(--lx-line);
+  --n-border-light:  var(--lx-surface-3);
+}
+
+[data-theme="dark"] {
+  --lx-canvas:      #080808;
+  --lx-canvas-2:    #101116;
+  --lx-canvas-ink:  #FFFEFA;
+  --lx-canvas-ink-2:#E9E8E5;
+  --lx-canvas-ink-muted:#AD9C8C;
+  --lx-canvas-accent:#D9B78C;
+
+  --lx-surface:     #171614;
+  --lx-surface-top: #1C1C1E;
+  --lx-surface-low: #100F0D;
+  --lx-surface-2:   #0C0D11;
+  --lx-surface-3:   #1A1B1E;
+  --lx-surface-hi:  #232325;
+  --lx-rim:         #3D3D3F;
+
+  --lx-panel:       #15161A;
+  --lx-panel-2:     #100F0D;
+  --lx-panel-3:     #1A1B1E;
+  --lx-panel-deep:  #060503;
+  --lx-black:       #000000;
+
+  --lx-ink:         #FFFEFA;
+  --lx-ink-2:       #E9E8E5;
+  --lx-ink-muted:   #AD9C8C;
+  --lx-cream:       #F6EED8;
+  --lx-pearl:       #E0D0C1;
+  --lx-on-panel:    #FFFEFA;
+  --lx-on-panel-2:  #E9E8E5;
+  --lx-on-panel-muted: #AD9C8C;
+  --lx-on-gold:     #0A0000;
+
+  --lx-gold:        #D9B78C;
+  --lx-gold-hi:     #E6C29E;
+  --lx-gold-pale:   #EFDDB7;
+  --lx-gold-mid:    #C9A268;
+  --lx-gold-deep:   #A07B45;
+  --lx-gold-bronze: #79582B;
+  --lx-gold-dark:   #5A3C18;
+  --lx-gold-ink:    #D9B78C;
+  --lx-gold-on-panel: #D9B78C;
+
+  --lx-line:        #363533;
+  --lx-line-strong: #57524E;
+  --lx-line-panel:  #57524E;
+  --lx-edge:        #3D3D3F;
+  --lx-edge-hi:     #57524E;
+  --lx-edge-lo:     #05060A;
+  --lx-edge-gold:   #4D4037;
+
+  --lx-card-bg:     linear-gradient(160deg, #1C1C1E 0%, #171614 55%, #100F0D 100%);
+  --lx-inset-bg:    linear-gradient(180deg, #060503 0%, #0C0D11 100%);
+  --lx-btn:         linear-gradient(135deg, #D7B071 0%, #A17A44 100%);
+  --lx-btn-ink:     #0A0000;
+  --lx-btn-dark:    linear-gradient(135deg, #1C1C1E 0%, #100F0D 100%);
+  --lx-btn-dark-ink:#FFFEFA;
+  --lx-gold-card:   linear-gradient(135deg, #C9A268 0%, #B68F54 55%, #A07B45 100%);
+  --lx-gold-card-ink: #0A0000;
+  --lx-gold-frame:  #694519;
+  --lx-accent-card: linear-gradient(160deg, #DBBE94 0%, #C6A77B 60%, #AA8A61 100%);
+  --lx-accent-card-ink: #0A0000;
+  --lx-tex:
+    radial-gradient(circle at 92% 0%, rgba(60,52,48,.95) 0, transparent 46%),
+    linear-gradient(135deg, #1C1C1E 0%, #171614 52%, #100F0D 100%);
+
+  --lx-bevel:
+    inset 0 1px 0 var(--lx-edge-hi), inset 0 -1px 0 var(--lx-edge-lo),
+    inset 1px 0 0 rgba(255,254,250,.04), inset -1px 0 0 rgba(77,64,55,.35),
+    0 16px 30px -12px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.5);
+  --lx-bevel-sm:
+    inset 0 1px 0 var(--lx-edge-hi), inset 0 -1px 0 var(--lx-edge-lo),
+    0 8px 16px -8px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.5);
+  --lx-inset:
+    inset 0 2px 6px rgba(0,0,0,.85), inset 0 -1px 0 rgba(217,183,140,.14),
+    0 1px 0 rgba(87,82,78,.55);
+  --lx-gold-bevel:
+    inset 0 1px 0 rgba(255,236,200,.45), inset 0 -1px 0 rgba(90,60,24,.7),
+    0 6px 14px -6px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.5);
+  --lx-gold-glow: 0 0 0 1px rgba(217,183,140,.3), 0 8px 24px -8px rgba(217,183,140,.4);
+
+  --lx-gold-rgb:     217,183,140;
+  --lx-panel-rgb:    21,22,26;
+  --lx-ink-rgb:      255,254,250;
+  --lx-surface-rgb:  23,22,20;
+  --lx-on-panel-rgb: 255,254,250;
+  --lx-shadow-rgb:   0,0,0;
+
+  --lx-shadow-sm: 0 8px 16px -8px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.5);
+  --lx-shadow-md: 0 16px 30px -12px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.5);
+  --lx-shadow-gold: 0 4px 16px rgba(217,183,140,.22);
+
+  --lx-paper:        #DBBE94;
+  --lx-paper-ink:    #0A0000;
+  --lx-paper-ink-2:  #160000;
+  --lx-paper-muted:  #160000;
+  --lx-paper-line:   #AA8A61;
+
+  --lx-brand-bg-rgb:     8,8,8;
+  --lx-brand-dark-rgb:   16,15,13;
+  --lx-brand-accent-rgb: 217,183,140;
+  --lx-brand-sec-rgb:    54,53,51;
+  --lx-brand-text-rgb:   233,232,229;
+  --lx-hover-solid:      #3D3D3F;
+
+  --lx-meta: #080808;
+}

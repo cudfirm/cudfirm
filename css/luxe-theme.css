@@ -1,0 +1,165 @@
+/* =====================================================================
+   CUDFIRM — LUXE THEME LAYER  (loaded LAST on every public page)
+   Charcoal bevelled cards, fine gold edges, every gold shade, readable
+   inputs. All values are roles from css/luxe-tokens.css.
+   ===================================================================== */
+
+/* ---------- 0. Base: native controls follow the charcoal look ---------- */
+:root { color-scheme: dark; }
+body { color: var(--lx-canvas-ink); }
+a { color: inherit; }
+::selection { background: var(--lx-gold); color: var(--lx-on-gold); }
+:focus-visible { outline: 2px solid var(--lx-gold); outline-offset: 2px; }
+hr { border-color: var(--lx-line); opacity: 1; }
+* { scrollbar-color: var(--lx-gold-deep) var(--lx-panel-deep); }
+
+/* ---------- 1. Charcoal bevelled cards ---------- */
+.card-section, .card, .list-item, .sticky-card, .service-card, .modal-content, .modal .modal-content,
+.cp-card, .cud-box, .eco-dialog, .pf-modal, .ap-sheet-box, .ap-install, .dropdown-menu, .eco-umbrella,
+#tab4 .pf-card, .pf-card, .pf-note, .toast {
+  background: var(--lx-card-bg);
+  border: 1px solid var(--lx-edge);
+  box-shadow: var(--lx-bevel-sm);
+  color: var(--lx-ink);
+}
+.card-section, .card, .cp-card, .eco-umbrella { border-radius: 24px; box-shadow: var(--lx-bevel); }
+.card-section .card-header, .card .card-header, .cud-head, .cud-foot {
+  border-bottom: 1px solid var(--lx-edge) !important;
+  box-shadow: 0 1px 0 rgba(var(--lx-gold-rgb), .08);
+}
+.list-item:hover, #tab4 .pf-card:hover, .pf-card:hover {
+  border-color: var(--lx-gold-deep);
+  box-shadow: var(--lx-bevel-sm), var(--lx-gold-glow);
+}
+.card h1, .card h2, .card h3, .card-section h1, .card-section h2, .card-section h3,
+.list-item h4, .list-item h5, .cud-title { color: var(--lx-ink); }
+.card p, .card-section p, .list-item p { color: var(--lx-ink-2); }
+.text-muted, .cp-muted, .pf-muted { color: var(--lx-ink-muted) !important; }
+.card a:not(.btn):not([class*="btn"]):hover, .card-section a:not(.btn):hover { color: var(--lx-gold-hi); }
+
+/* ---------- 2. Gold plates: hero-sub / about / highlight cards ---------- */
+.em-about, .hero-sub-card, .lx-gold-plate {
+  background: var(--lx-gold-card) !important;
+  color: var(--lx-gold-card-ink) !important;
+  border: 1px solid var(--lx-gold-bronze);
+  box-shadow: var(--lx-gold-bevel), 0 0 0 5px var(--lx-gold-frame), var(--lx-bevel) !important;
+}
+.em-about *, .lx-gold-plate * { color: inherit; }
+.em-about .em-about-text { color: var(--lx-gold-card-ink) !important; }
+.em-about h1, .em-about h2, .em-about h3, .em-about strong { color: var(--lx-gold-card-ink) !important; }
+
+/* ---------- 3. Panels: hero, featured, nav pill, dock, headers ---------- */
+.home-hero.em-hero, .em-featured, .em-pill-links, .footer-nav, .em-footer, .content-header, .pf-header, .pf-footer, .cp-top {
+  background: var(--lx-tex) !important;
+  border: 1px solid var(--lx-edge-gold);
+  box-shadow: var(--lx-bevel) !important;
+}
+.em-pill-links { box-shadow: var(--lx-bevel-sm) !important; }
+.home-hero.em-hero { border-width: 1px; }
+
+/* ---------- 4. Buttons: gold bevel (primary) / charcoal bevel (secondary) ---------- */
+.btn-primary, .btn-success, .btn-hero-primary, .view-more-btn, .em-cta, .em-pill.is-active, .cud-btn-primary,
+.eco-btn, .pf-btn, .cp-btn, .cp-tab[aria-selected="true"], .btn-enter-capsule, .btn-warning {
+  background: var(--lx-btn) !important;
+  color: var(--lx-btn-ink) !important;
+  border: 1px solid var(--lx-gold-bronze) !important;
+  box-shadow: var(--lx-gold-bevel) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .25);
+}
+.btn-primary:hover, .btn-success:hover, .btn-hero-primary:hover, .view-more-btn:hover, .em-cta:hover, .eco-btn:hover, .pf-btn:hover, .cp-btn:hover {
+  filter: brightness(1.08) saturate(1.05); box-shadow: var(--lx-gold-bevel), var(--lx-gold-glow) !important;
+}
+.btn-secondary, .btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-light, .btn-dark,
+.em-pill:not(.is-active), .cud-btn-secondary, .cud-btn-ghost, .eco-btn.is-ghost, .pf-btn.is-ghost, .cp-btn.is-ghost, .cp-tab:not([aria-selected="true"]), .cp-link {
+  background: var(--lx-card-bg) !important;
+  color: var(--lx-gold-ink) !important;
+  border: 1px solid var(--lx-gold-deep) !important;
+  box-shadow: var(--lx-bevel-sm) !important;
+}
+.btn-secondary:hover, .btn-outline-primary:hover, .btn-light:hover, .btn-dark:hover, .em-pill:not(.is-active):hover, .cud-btn-secondary:hover {
+  color: var(--lx-gold-hi) !important; border-color: var(--lx-gold) !important; box-shadow: var(--lx-bevel-sm), var(--lx-gold-glow) !important;
+}
+.btn-whatsapp { box-shadow: var(--lx-gold-bevel); }
+
+/* ---------- 5. Inputs, textareas, selects: inset charcoal wells with clear text ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
+textarea, select, .form-control, .form-select, input.view-search, .bl-field {
+  background: var(--lx-inset-bg) !important;
+  color: var(--lx-ink) !important;
+  -webkit-text-fill-color: var(--lx-ink);
+  caret-color: var(--lx-gold);
+  border: 1px solid var(--lx-edge) !important;
+  box-shadow: var(--lx-inset) !important;
+  font-weight: 500;
+}
+input::placeholder, textarea::placeholder, .form-control::placeholder, .bl-field::placeholder {
+  color: var(--lx-ink-muted) !important; -webkit-text-fill-color: var(--lx-ink-muted); opacity: .9;
+}
+input:focus, textarea:focus, select:focus, .form-control:focus, .form-select:focus, .bl-field:focus {
+  border-color: var(--lx-gold) !important;
+  box-shadow: var(--lx-inset), var(--lx-gold-glow) !important;
+  outline: none;
+}
+input:disabled, textarea:disabled, select:disabled, .form-control:disabled {
+  color: var(--lx-ink-muted) !important; -webkit-text-fill-color: var(--lx-ink-muted); opacity: .75;
+}
+input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-text-fill-color: var(--lx-ink) !important;
+  caret-color: var(--lx-gold);
+  box-shadow: 0 0 0 1000px var(--lx-surface-2) inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+select option, select optgroup { background: var(--lx-surface-2); color: var(--lx-ink); }
+label, .form-label { color: var(--lx-ink-2); }
+input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--lx-gold); }
+.form-check-input { background-color: var(--lx-surface-2); border-color: var(--lx-gold-deep); }
+.form-check-input:checked { background-color: var(--lx-gold); border-color: var(--lx-gold); }
+.input-group-text { background: var(--lx-surface-3); color: var(--lx-ink-2); border: 1px solid var(--lx-edge); }
+/* inputs that sit inside a gold plate keep dark ink */
+.em-about input, .lx-gold-plate input, .em-about textarea { color: var(--lx-gold-card-ink) !important; -webkit-text-fill-color: var(--lx-gold-card-ink); }
+
+/* ---------- 6. Chips, tags, badges: charcoal pills with gold edge ---------- */
+.tag, .badge, .tab-content .tag.orange, .tab-content .tag.green, .mobile-tab-chip {
+  box-shadow: inset 0 1px 0 rgba(var(--lx-gold-rgb), .18), inset 0 -1px 0 rgba(0, 0, 0, .35);
+}
+.badge.text-bg-primary { background: var(--lx-btn) !important; color: var(--lx-btn-ink) !important; border: 1px solid var(--lx-gold-bronze); }
+.tag.orange { background: rgba(var(--lx-gold-rgb), .20); color: var(--lx-gold-hi); border: 1px solid var(--lx-gold-bronze); }
+.tag.green  { background: var(--lx-surface-3); color: var(--lx-ink); border: 1px solid var(--lx-edge); }
+.tag.gray   { background: var(--lx-surface-3); color: var(--lx-ink-muted); border: 1px solid var(--lx-edge); }
+
+/* ---------- 7. Icon tiles (square bevelled tiles like the Dark Mode reference) ---------- */
+.icon-box, .em-mark-tile, .grid-item .icon-wrap {
+  background: var(--lx-card-bg); border: 1px solid var(--lx-edge); box-shadow: var(--lx-bevel-sm); color: var(--lx-gold-ink);
+}
+
+/* ---------- 8. Gold hairline dividers + headings sitting on the canvas ---------- */
+.view h6.sticky-top, section .sticky-top { color: var(--lx-canvas-ink); }
+.card-header h3 i, .card-section .card-header h3 i { color: var(--lx-gold-ink) !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)); }
+.pf-h1, .pf-main > h1, .ty-body h1 { color: var(--lx-canvas-ink); }
+
+/* ---------- 9. Dark theme refinements ---------- */
+[data-theme="dark"] body { background: radial-gradient(circle at 92% 0%, rgba(60,52,48,.55) 0, transparent 38%), var(--lx-canvas); }
+[data-theme="dark"] .card-section, [data-theme="dark"] .card { border-color: var(--lx-edge); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary, .btn-success, .btn-hero-primary, .em-cta, .list-item, .card { transition: box-shadow .25s ease, filter .25s ease, border-color .25s ease, transform .25s ease; }
+}
+
+/* ---------- 10. Menus, active states, gold-plate buttons ---------- */
+.dropdown-item { color: var(--lx-ink-2); }
+.dropdown-item:hover, .dropdown-item:focus, .dropdown-item.active { background: var(--lx-surface-hi); color: var(--lx-gold-hi); }
+.footer-nav .nav-item.active, .sidebar-left .tab-button.active, .ap-bottom-nav a[aria-current="page"] {
+  background: var(--lx-btn) !important; color: var(--lx-btn-ink) !important; box-shadow: var(--lx-gold-bevel);
+}
+.footer-nav .nav-item.active *, .sidebar-left .tab-button.active *, .ap-bottom-nav a[aria-current="page"] * { color: inherit !important; }
+.em-about .em-cta, .em-about .btn, .lx-gold-plate .btn {
+  background: var(--lx-btn-dark) !important; color: var(--lx-btn-dark-ink) !important;
+  border: 1px solid var(--lx-edge) !important; text-shadow: none; box-shadow: var(--lx-bevel-sm) !important;
+}
+.em-featured .see-all { background: var(--lx-card-bg) !important; color: var(--lx-gold-ink) !important; border: 1px solid var(--lx-gold-deep) !important; box-shadow: var(--lx-bevel-sm) !important; }
+.em-featured .grid-item { box-shadow: var(--lx-bevel-sm); }
+
+/* ---------- 11. Text that sits straight on the canvas (near-black on grey, ivory on black) ---------- */
+.view-title, .under-construction, .under-construction h3, .under-construction p, .search-no-results { color: var(--lx-canvas-ink); }
+.under-construction i, .em-home-btn { color: var(--lx-canvas-accent); }
+.sector-card, .stat-card, .quote-card { background: var(--lx-card-bg); border: 1px solid var(--lx-edge); box-shadow: var(--lx-bevel-sm); color: var(--lx-ink); }

@@ -99,7 +99,7 @@ function renderMobileTabStrip() {
   strip.innerHTML = SIDEBAR_TABS.map(t => {
     let badge = '';
     if (t.badge === 'hot') badge = ' 🔥';
-    if (t.badge === 'new') badge = ' <span style="font-size:0.6rem;background:var(--n-jade);color:#fff;border-radius:6px;padding:0.05em 0.35em;vertical-align:middle;">NEW</span>';
+    if (t.badge === 'new') badge = ' <span style="font-size:0.6rem;background:var(--lx-panel-3);color:var(--lx-on-panel);border-radius:6px;padding:0.05em 0.35em;vertical-align:middle;">NEW</span>';
     return `<button class="mobile-tab-chip" onclick="openTab(event,'${t.id}')" data-tab-id="${t.id}" role="tab">${t.label}${badge}</button>`;
   }).join('');
 
@@ -156,19 +156,19 @@ function buildTab1() {
 
     { img: 'img/kingmaster.webp',          link: '#',                                  name: 'The King Master',            alt: 'Business website built by CUDFIRM' },
 
-    { img: 'https://placehold.co/800x600/0B3D2E/C8922A?text=Your+Business', link: 'connect-content', name: 'Your Business Is Next', alt: 'Get started with CUDFIRM' },
+    { img: 'https://placehold.co/800x600/282726/CBB48F?text=Your+Business', link: 'connect-content', name: 'Your Business Is Next', alt: 'Get started with CUDFIRM' },
   ];
 
   // WHAT WE BUILD
   const servicesFallback = [
-    { img: 'https://placehold.co/200x250/0B3D2E/C8922A?text=STARTER', link: '#', name: 'Starter Website', alt: 'Starter Website' },
-    { img: 'https://placehold.co/200x250/1A6B4A/fff?text=BUSINESS', link: '#', name: 'Business Website', alt: 'Business Website' },
-    { img: 'https://placehold.co/200x250/C8922A/fff?text=MAINTAIN', link: '#', name: 'Maintenance', alt: 'Maintenance' },
-    { img: 'https://placehold.co/200x250/4D9E7A/fff?text=TEMPLATE', link: '#', name: 'Bring Your Template', alt: 'Client-Supplied Website Template' },
-    { img: 'https://placehold.co/200x250/E8B84B/0B3D2E?text=DOMAIN', link: '#', name: 'Domain & Hosting', alt: 'Domain and Hosting' },
-    { img: 'https://placehold.co/200x250/0B3D2E/C8922A?text=SEO', link: '#', name: 'Google & SEO', alt: 'Google and SEO Setup' },
-    { img: 'https://placehold.co/200x250/1A6B4A/fff?text=BRAND', link: '#', name: 'Brand Identity', alt: 'Brand Identity' },
-    { img: 'https://placehold.co/200x250/3A4035/fff?text=MORE', link: 'tab3', name: 'View All', alt: 'More Services' },
+    { img: 'https://placehold.co/200x250/282726/CBB48F?text=STARTER', link: '#', name: 'Starter Website', alt: 'Starter Website' },
+    { img: 'https://placehold.co/200x250/323131/F3E6D2?text=BUSINESS', link: '#', name: 'Business Website', alt: 'Business Website' },
+    { img: 'https://placehold.co/200x250/CBB48F/141312?text=MAINTAIN', link: '#', name: 'Maintenance', alt: 'Maintenance' },
+    { img: 'https://placehold.co/200x250/4D4C4B/F3E6D2?text=TEMPLATE', link: '#', name: 'Bring Your Template', alt: 'Client-Supplied Website Template' },
+    { img: 'https://placehold.co/200x250/E6D0AC/282726?text=DOMAIN', link: '#', name: 'Domain & Hosting', alt: 'Domain and Hosting' },
+    { img: 'https://placehold.co/200x250/282726/CBB48F?text=SEO', link: '#', name: 'Google & SEO', alt: 'Google and SEO Setup' },
+    { img: 'https://placehold.co/200x250/323131/F3E6D2?text=BRAND', link: '#', name: 'Brand Identity', alt: 'Brand Identity' },
+    { img: 'https://placehold.co/200x250/1F1E1D/F3E6D2?text=MORE', link: 'tab3', name: 'View All', alt: 'More Services' },
   ];
 
   // CMS-aware: use Supabase data when present, otherwise the exact
@@ -185,10 +185,10 @@ function buildTab1() {
   const services = (cmsServices && cmsServices.length)
     ? cmsServices.slice(0, 7)
         .map(s => ({
-          img: `https://placehold.co/200x250/0B3D2E/C8922A?text=${encodeURIComponent(s.name)}`,
+          img: `https://placehold.co/200x250/282726/CBB48F?text=${encodeURIComponent(s.name)}`,
           link: '#', name: s.name, alt: s.name,
         }))
-        .concat([{ img: 'https://placehold.co/200x250/3A4035/fff?text=MORE', link: 'tab3', name: 'View All', alt: 'More Services' }])
+        .concat([{ img: 'https://placehold.co/200x250/1F1E1D/F3E6D2?text=MORE', link: 'tab3', name: 'View All', alt: 'More Services' }])
     : servicesFallback;
 
   const hero = (window.CMS && window.CMS.hero) ? window.CMS.hero : {
@@ -215,7 +215,7 @@ function buildTab1() {
     const safeName = p.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
     const safeLink = p.link.replace(/'/g, "\\'").replace(/"/g, '&quot;');
     return `<div class="col grid-item" data-img="${safeImg}" data-name="${safeName}" data-link="${safeLink}">
-      <img src="${p.img}" alt="${p.alt}" class="img-fluid" loading="lazy" onerror="this.src='https://placehold.co/600x800/0B3D2E/C8922A?text=CUDFIRM'" />
+      <img src="${p.img}" alt="${p.alt}" class="img-fluid" loading="lazy" onerror="this.src='https://placehold.co/600x800/282726/CBB48F?text=CUDFIRM'" />
       <span class="text">${p.name}</span>
     </div>`;
   }).join('');
@@ -224,7 +224,7 @@ function buildTab1() {
   <section id="tab1" class="tab-content view em-home">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
-        <symbol id="em-mark" viewBox="0 0 64 64"><path d="M43 19.5A18.5 18.5 0 1 0 43 44.5" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/><path d="M52 32l5 5-5 5-5-5z" fill="#7BD3A2"/></symbol>
+        <symbol id="em-mark" viewBox="0 0 64 64"><path d="M43 19.5A18.5 18.5 0 1 0 43 44.5" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/><path d="M52 32l5 5-5 5-5-5z" style="fill:var(--lx-gold)"/></symbol>
       </defs>
     </svg>
 
@@ -246,37 +246,37 @@ function buildTab1() {
         <div class="em-hero-art" aria-hidden="true">
           <svg viewBox="0 0 330 270" role="presentation" focusable="false">
             <defs>
-              <linearGradient id="emPod" x1="0" x2="1"><stop offset="0" stop-color="#e9efeb"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd9d3"/></linearGradient>
-              <linearGradient id="emScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6a52"/><stop offset="1" stop-color="#073b2e"/></linearGradient>
+              <linearGradient id="emPod" x1="0" x2="1"><stop offset="0" style="stop-color:var(--lx-gold)"/><stop offset=".55" style="stop-color:var(--lx-gold-hi)"/><stop offset="1" style="stop-color:var(--lx-gold-mid)"/></linearGradient>
+              <linearGradient id="emScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lx-panel-3)"/><stop offset="1" style="stop-color:var(--lx-panel-2)"/></linearGradient>
             </defs>
-            <ellipse cx="165" cy="252" rx="150" ry="14" fill="#04251c" opacity=".45"/>
+            <ellipse cx="165" cy="252" rx="150" ry="14" style="fill:var(--lx-black)" opacity=".45"/>
             <!-- podiums -->
             <g>
               <path d="M8 168v34c0 18 50 30 100 30s100-12 100-30v-34z" fill="url(#emPod)"/>
-              <ellipse cx="108" cy="168" rx="100" ry="26" fill="#f6f8f7"/>
+              <ellipse cx="108" cy="168" rx="100" ry="26" style="fill:var(--lx-gold-hi)"/>
               <path d="M150 112v62c0 16 46 28 92 28s92-12 92-28v-62z" fill="url(#emPod)" transform="translate(-24 -6) scale(.9 1)"/>
               <path d="M196 196v22c0 14 40 24 80 24s80-10 80-24v-22z" fill="url(#emPod)" transform="translate(-52 0) scale(.82 1)"/>
-              <ellipse cx="258" cy="197" rx="66" ry="17" fill="#f6f8f7"/>
+              <ellipse cx="258" cy="197" rx="66" ry="17" style="fill:var(--lx-gold-hi)"/>
             </g>
             <!-- left laptop -->
             <g transform="translate(24 98) rotate(-4 50 30)">
-              <path d="M4 66 L100 66 L112 76 L-8 76z" fill="#cfd8d3"/>
-              <rect x="10" y="8" width="88" height="58" rx="5" fill="#16211d"/>
+              <path d="M4 66 L100 66 L112 76 L-8 76z" style="fill:var(--lx-gold-mid)"/>
+              <rect x="10" y="8" width="88" height="58" rx="5" style="fill:var(--lx-panel-deep)"/>
               <rect x="14" y="12" width="80" height="50" rx="3" fill="url(#emScr)"/>
-              <use href="#em-mark" x="42" y="22" width="26" height="26" color="#eaf5ee"/>
+              <use href="#em-mark" x="42" y="22" width="26" height="26" style="color:var(--lx-gold-hi)"/>
             </g>
             <!-- centre monitor -->
             <g transform="translate(128 28)">
-              <rect x="0" y="0" width="112" height="76" rx="6" fill="#16211d"/>
+              <rect x="0" y="0" width="112" height="76" rx="6" style="fill:var(--lx-panel-deep)"/>
               <rect x="5" y="5" width="102" height="64" rx="3" fill="url(#emScr)"/>
-              <use href="#em-mark" x="38" y="16" width="36" height="36" color="#eaf5ee"/>
-              <path d="M-6 82 L118 82 L126 90 L-14 90z" fill="#d7dfda"/>
+              <use href="#em-mark" x="38" y="16" width="36" height="36" style="color:var(--lx-gold-hi)"/>
+              <path d="M-6 82 L118 82 L126 90 L-14 90z" style="fill:var(--lx-gold-mid)"/>
             </g>
             <!-- phone -->
             <g transform="translate(236 78) rotate(3)">
-              <rect x="0" y="0" width="46" height="88" rx="8" fill="#16211d"/>
+              <rect x="0" y="0" width="46" height="88" rx="8" style="fill:var(--lx-panel-deep)"/>
               <rect x="4" y="5" width="38" height="78" rx="5" fill="url(#emScr)"/>
-              <use href="#em-mark" x="12" y="26" width="22" height="22" color="#eaf5ee"/>
+              <use href="#em-mark" x="12" y="26" width="22" height="22" style="color:var(--lx-gold-hi)"/>
             </g>
           </svg>
         </div>
@@ -341,7 +341,7 @@ function buildTab1() {
       <!-- Why CUDFIRM (Trust Signals) -->
       <div class="card card-section mb-3">
         <div class="card-header">
-          <h3><i class="bi bi-patch-check me-1" style="color:var(--n-gold)"></i>Why Choose CUDFIRM</h3>
+          <h3><i class="bi bi-patch-check me-1" style="color:var(--lx-gold-ink)"></i>Why Choose CUDFIRM</h3>
         </div>
         <div class="card-content">
           <div class="row g-3 text-center">
@@ -355,7 +355,7 @@ function buildTab1() {
             ].map(w => `
               <div class="col-6 col-md-4 col-lg-2">
                 <div class="card p-3">
-                  <i class="bi ${w.icon}" style="font-size:1.5rem;color:var(--n-gold);margin-bottom:0.5rem;display:block;" aria-hidden="true"></i>
+                  <i class="bi ${w.icon}" style="font-size:1.5rem;color:var(--lx-gold-ink);margin-bottom:0.5rem;display:block;" aria-hidden="true"></i>
                   <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;">${w.label}</div>
                   <div style="font-size:0.7rem;color:var(--n-muted);margin-top:0.2rem;">${w.sub}</div>
                 </div>
@@ -420,7 +420,7 @@ function buildTab2() {
   return `
   <section id="tab2" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Who We Help</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Whether you work alone or run a growing team, CUDFIRM can build a website that helps customers understand your business, trust your brand and contact you easily.
     </p>
     <div class="row g-3 stagger-children">
@@ -428,8 +428,8 @@ function buildTab2() {
         <div class="col-12 col-sm-6 col-lg-4">
           <div class="card p-3 h-100">
             <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem;">
-              <div style="width:40px;height:40px;border-radius:10px;background:var(--n-jade);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;"><i class="bi ${s.icon}"></i></div>
-              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--n-forest);">${s.name}</div>
+              <div style="width:40px;height:40px;border-radius:10px;background:var(--lx-panel-3);color:var(--lx-on-panel);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;"><i class="bi ${s.icon}"></i></div>
+              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--lx-ink);">${s.name}</div>
             </div>
             <p style="font-size:0.78rem;color:var(--n-muted);margin:0;">${s.desc}</p>
           </div>
@@ -471,7 +471,7 @@ function buildTab3() {
       <div class="item-content d-flex justify-content-between align-items-center gap-2">
         <div>
           <h6 style="margin:0 0 0.2rem;">${item.desc}</h6>
-          <span style="font-family:'Syne',sans-serif;font-weight:800;color:var(--n-gold);font-size:0.82rem;">${item.price}</span>
+          <span style="font-family:'Syne',sans-serif;font-weight:800;color:var(--lx-gold-ink);font-size:0.82rem;">${item.price}</span>
         </div>
         <a href="#" class="btn btn-sm ${item.isSpecial ? 'btn-primary' : 'btn-success'} flex-shrink-0" onclick="openTab(event,'connect-content')" style="font-size:0.72rem;padding:0.3rem 0.65rem;">${item.isSpecial ? 'Enquire' : 'Request'}</a>
       </div>
@@ -498,7 +498,7 @@ function buildUnderConstruction(tabId, title, desc, badge) {
   return `
   <section id="${tabId}" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">${badge || title}</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">${desc}</p>
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">${desc}</p>
     <div class="card">
       <div class="card-content under-construction">
         <i class="bi bi-tools"></i>
@@ -574,7 +574,7 @@ function buildTab4() {
       name: 'AutoLux',
       industry: 'Automobile',
       type: 'Car Dealership Website',
-      img: 'https://placehold.co/400x280/0B3D2E/C8922A?text=AutoLux',
+      img: 'https://placehold.co/400x280/282726/CBB48F?text=AutoLux',
       link: 'portfolio/automobile/index.html',
       problem: 'Dealership had no digital presence to showcase its inventory.',
       solution: 'Premium dealership site with car listings, specs, and test-drive booking.',
@@ -585,7 +585,7 @@ function buildTab4() {
       name: 'Your Business Here',
       industry: 'Any Industry',
       type: 'Get Started Today',
-      img: 'https://placehold.co/400x280/3A4035/C8922A?text=Your+Business+%E2%86%92',
+      img: 'https://placehold.co/400x280/1F1E1D/CBB48F?text=Your+Business+%E2%86%92',
       link: 'connect-content',
       problem: 'You\'re losing customers to competitors who have a website.',
       solution: 'A professional website built specifically for your business and customers.',
@@ -606,20 +606,20 @@ function buildTab4() {
   return `
   <section id="tab4" class="tab-content view p-3" aria-labelledby="portfolio-heading">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary" id="portfolio-heading">Our Portfolio</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
-      A selection of CUDFIRM websites and website designs. <span style="color:#1A6B4A;font-weight:600;">GREEN</span> tags open a working website; gold tags show a demo or preview.
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
+      A selection of CUDFIRM websites and website designs. <span style="color:var(--lx-ink);font-weight:700;">DARK</span> tags open a working website; gold tags show a demo or preview.
     </p>
     <div class="row g-3 stagger-children">
       ${projects.map(p => `
         <div class="col-12 col-md-6 col-lg-4">
           <div class="card h-100" style="overflow:hidden;cursor:pointer;" onclick="${p.link.startsWith('http') || p.link.includes('/') && !p.link.includes('#') ? `window.open('${p.link}','_blank')` : p.link === '#' ? '' : `openTab(event,'${p.link}')`}" role="article" aria-label="${p.name} — ${p.industry} project">
             <div style="position:relative;">
-              <img src="${p.img}" alt="Screenshot of ${p.name} website built by CUDFIRM" style="width:100%;height:180px;object-fit:cover;" loading="lazy" onerror="this.src='https://placehold.co/400x280/0B3D2E/C8922A?text=CUDFIRM'" />
+              <img src="${p.img}" alt="Screenshot of ${p.name} website built by CUDFIRM" style="width:100%;height:180px;object-fit:cover;" loading="lazy" onerror="this.src='https://placehold.co/400x280/282726/CBB48F?text=CUDFIRM'" />
               <div style="position:absolute;top:8px;right:8px;"><span class="tag ${p.live ? 'green' : 'orange'}" style="font-size:0.62rem;padding:0.2rem 0.5rem;">${p.live ? '● Live' : '● Demo'}</span></div>
             </div>
             <div class="card-content">
               <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:0.1rem;">${p.name}</div>
-              <div style="font-size:0.72rem;color:var(--n-gold);font-weight:600;margin-bottom:0.4rem;">${p.industry} · ${p.type}</div>
+              <div style="font-size:0.72rem;color:var(--lx-gold-ink);font-weight:600;margin-bottom:0.4rem;">${p.industry} · ${p.type}</div>
               <div style="font-size:0.75rem;color:var(--n-muted);margin-bottom:0.5rem;line-height:1.5;"><strong style="color:var(--text-color);">Problem:</strong> ${p.problem}</div>
               <div style="font-size:0.75rem;color:var(--n-muted);margin-bottom:0.6rem;line-height:1.5;"><strong style="color:var(--text-color);">Solution:</strong> ${p.solution}</div>
               <div>${p.tags.map(t => `<span class="tag ${t === '#Live' ? 'green' : t === '#GetStarted' ? 'green' : 'orange'}">${t}</span>`).join('')}</div>
@@ -638,26 +638,26 @@ function buildTab4() {
 // ─────────────────────────────────────────────
 function buildTab5() {
   const steps = [
-    { num:'01', title:'Tell Us What You Need', desc:'Send us a WhatsApp message or complete the quote form. Tell us about your business, customers, preferred design and the website you need.', icon:'bi-whatsapp', color:'#1A6B4A' },
-    { num:'02', title:'Choose Your Design', desc:'Pick one of our ready-made designs or send us a website template you already have.', icon:'bi-layout-text-window', color:'#C8922A' },
-    { num:'03', title:'Get A Clear Quote', desc:'We confirm the work, price and delivery time. Once you approve it, you pay 50% so we can begin.', icon:'bi-check-circle', color:'#0B3D2E' },
-    { num:'04', title:'We Build Your Website', desc:'We add your content, pictures, contact details and business features, then prepare your dashboard for easy updates.', icon:'bi-laptop', color:'#4D9E7A' },
-    { num:'05', title:'You Review Everything', desc:'We send you a preview link. You check the website and tell us what needs to be adjusted before launch.', icon:'bi-eye', color:'#E8B84B' },
-    { num:'06', title:'We Launch And Hand Over', desc:'You pay the final 50%, we publish the website, give you the login details and show you how to manage it.', icon:'bi-rocket-takeoff', color:'#C8922A' },
+    { num:'01', title:'Tell Us What You Need', desc:'Send us a WhatsApp message or complete the quote form. Tell us about your business, customers, preferred design and the website you need.', icon:'bi-whatsapp', color:'var(--lx-ink-2)' },
+    { num:'02', title:'Choose Your Design', desc:'Pick one of our ready-made designs or send us a website template you already have.', icon:'bi-layout-text-window', color:'var(--lx-gold-ink)' },
+    { num:'03', title:'Get A Clear Quote', desc:'We confirm the work, price and delivery time. Once you approve it, you pay 50% so we can begin.', icon:'bi-check-circle', color:'var(--lx-ink)' },
+    { num:'04', title:'We Build Your Website', desc:'We add your content, pictures, contact details and business features, then prepare your dashboard for easy updates.', icon:'bi-laptop', color:'var(--lx-gold-ink)' },
+    { num:'05', title:'You Review Everything', desc:'We send you a preview link. You check the website and tell us what needs to be adjusted before launch.', icon:'bi-eye', color:'var(--lx-gold-ink)' },
+    { num:'06', title:'We Launch And Hand Over', desc:'You pay the final 50%, we publish the website, give you the login details and show you how to manage it.', icon:'bi-rocket-takeoff', color:'var(--lx-gold-ink)' },
   ];
 
   return `
   <section id="tab5" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Our Process</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Six simple steps take your project from the first conversation to a live website. You will always know what is happening and what comes next.
     </p>
     <div class="d-flex flex-column gap-3 stagger-children">
       ${steps.map(s => `
         <div class="card p-3 d-flex flex-row align-items-start gap-3">
-          <div style="min-width:44px;height:44px;border-radius:12px;background:${s.color};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;flex-shrink:0;">${s.num}</div>
+          <div style="min-width:44px;height:44px;border-radius:12px;background:var(--lx-gold);color:var(--lx-on-gold);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;flex-shrink:0;">${s.num}</div>
           <div>
-            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;color:var(--n-forest);margin-bottom:0.3rem;"><i class="bi ${s.icon} me-1" style="color:${s.color}"></i>${s.title}</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;color:var(--lx-ink);margin-bottom:0.3rem;"><i class="bi ${s.icon} me-1" style="color:${s.color}"></i>${s.title}</div>
             <p style="font-size:0.8rem;color:var(--n-muted);margin:0;">${s.desc}</p>
           </div>
         </div>`).join('')}
@@ -673,25 +673,25 @@ function buildTab5() {
 // ─────────────────────────────────────────────
 function buildTab6() {
   const templates = [
-    { icon: 'bi-file-earmark-person', name: 'Freelancer CV',      desc: 'Clean, ATS-friendly resume for web designers and creatives.',  color: '#0B3D2E' },
-    { icon: 'bi-receipt',            name: 'Website Invoice',      desc: 'Branded invoice template for client website projects.',        color: '#C8922A' },
-    { icon: 'bi-envelope-paper',     name: 'Client Proposal',      desc: 'Simple website proposal that wins business — copy & edit.',    color: '#1A6B4A' },
-    { icon: 'bi-file-earmark-check', name: 'Service Contract',     desc: 'Basic website design contract to protect you and your client.',color: '#4D9E7A' },
-    { icon: 'bi-bar-chart',          name: 'Business Plan Outline',desc: 'One-page plan template for a small web studio.',               color: '#E8B84B' },
-    { icon: 'bi-phone',              name: 'WhatsApp Script',      desc: 'Exactly what to say when pitching web services to a business.',color: '#8B4513' },
+    { icon: 'bi-file-earmark-person', name: 'Freelancer CV',      desc: 'Clean, ATS-friendly resume for web designers and creatives.',  color: 'var(--lx-ink)' },
+    { icon: 'bi-receipt',            name: 'Website Invoice',      desc: 'Branded invoice template for client website projects.',        color: 'var(--lx-gold-ink)' },
+    { icon: 'bi-envelope-paper',     name: 'Client Proposal',      desc: 'Simple website proposal that wins business — copy & edit.',    color: 'var(--lx-ink-2)' },
+    { icon: 'bi-file-earmark-check', name: 'Service Contract',     desc: 'Basic website design contract to protect you and your client.',color: 'var(--lx-gold-ink)' },
+    { icon: 'bi-bar-chart',          name: 'Business Plan Outline',desc: 'One-page plan template for a small web studio.',               color: 'var(--lx-gold-ink)' },
+    { icon: 'bi-phone',              name: 'WhatsApp Script',      desc: 'Exactly what to say when pitching web services to a business.',color: 'var(--lx-gold-ink)' },
   ];
 
   return `
   <section id="tab6" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Templates</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Free templates to help you run your web business professionally — contracts, invoices, proposals, and more.
     </p>
     <div class="row g-3">
       ${templates.map(t => `
         <div class="col-6 col-md-4 col-lg-3">
           <div class="card p-3 text-center" style="cursor:pointer;transition:all 0.22s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
-            <div style="width:48px;height:48px;border-radius:12px;background:${t.color}22;display:flex;align-items:center;justify-content:center;margin:0 auto 0.7rem;">
+            <div style="width:48px;height:48px;border-radius:12px;background:color-mix(in srgb, ${t.color} 14%, transparent);display:flex;align-items:center;justify-content:center;margin:0 auto 0.7rem;">
               <i class="bi ${t.icon}" style="font-size:1.35rem;color:${t.color}"></i>
             </div>
             <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;margin-bottom:0.25rem;">${t.name}</div>
@@ -718,7 +718,7 @@ function buildTab7() {
   return `
   <section id="tab7" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Resources</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Curated grants, funding opportunities, and learning resources for Nigerian entrepreneurs and small business owners.
     </p>
     <div class="d-flex flex-column gap-3">
@@ -732,7 +732,7 @@ function buildTab7() {
             </div>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <span style="font-family:'Syne',sans-serif;font-weight:800;color:var(--n-gold);font-size:0.88rem;">${g.amount}</span>
+            <span style="font-family:'Syne',sans-serif;font-weight:800;color:var(--lx-gold-ink);font-size:0.88rem;">${g.amount}</span>
             <a href="${g.link}" target="_blank" rel="noopener" class="btn btn-sm btn-success" style="font-size:0.72rem;padding:0.3rem 0.65rem;">Apply</a>
           </div>
         </div>`).join('')}
@@ -752,15 +752,15 @@ function buildTab8() {
 // ─────────────────────────────────────────────
 function buildTab9() {
   const benefitsFallback = [
-    { name:'Look More Professional', role:'Website Benefit', quote:'Give customers one trusted place to learn about your business, services and contact details.', color:'#0B3D2E', isPlaceholder:true },
-    { name:'Get More Enquiries', role:'Website Benefit', quote:'Make it easy for interested customers to call, send a message, complete a form or contact you on WhatsApp.', color:'#C8922A', isPlaceholder:true },
-    { name:'Save Time On Updates', role:'Website Benefit', quote:'Change common website information without waiting for a developer every time.', color:'#1A6B4A', isPlaceholder:true },
-    { name:'Stay In Control', role:'Website Benefit', quote:'Keep your website content, messages, staff access and important records organised in one place.', color:'#4D9E7A', isPlaceholder:true },
+    { name:'Look More Professional', role:'Website Benefit', quote:'Give customers one trusted place to learn about your business, services and contact details.', color:'var(--lx-ink)', isPlaceholder:true },
+    { name:'Get More Enquiries', role:'Website Benefit', quote:'Make it easy for interested customers to call, send a message, complete a form or contact you on WhatsApp.', color:'var(--lx-gold-ink)', isPlaceholder:true },
+    { name:'Save Time On Updates', role:'Website Benefit', quote:'Change common website information without waiting for a developer every time.', color:'var(--lx-ink-2)', isPlaceholder:true },
+    { name:'Stay In Control', role:'Website Benefit', quote:'Keep your website content, messages, staff access and important records organised in one place.', color:'var(--lx-gold-ink)', isPlaceholder:true },
   ];
 
   const cmsTestimonials = window.CMS && Array.isArray(window.CMS.testimonials) ? window.CMS.testimonials : null;
   const stars = (cmsTestimonials && cmsTestimonials.length)
-    ? cmsTestimonials.map(t => ({ name: t.name, role: t.role, quote: t.quote, color: t.accent_color || '#0B3D2E', isPlaceholder: !!t.is_placeholder, avatarUrl: t.avatar_url || null }))
+    ? cmsTestimonials.map(t => ({ name: t.name, role: t.role, quote: t.quote, color: t.accent_color || 'var(--lx-gold)', isPlaceholder: !!t.is_placeholder, avatarUrl: t.avatar_url || null }))
     : benefitsFallback;
 
   const allPlaceholder = stars.every(s => s.isPlaceholder);
@@ -783,9 +783,9 @@ function buildTab9() {
           <div class="card p-4 testimonial-placeholder-card">
             ${s.avatarUrl
               ? `<img src="${s.avatarUrl}" alt="" loading="lazy" style="width:44px;height:44px;border-radius:50%;object-fit:cover;margin-bottom:0.75rem;">`
-              : `<div style="width:44px;height:44px;border-radius:50%;background:${s.color};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;">${s.name[0]}</div>`}
+              : `<div style="width:44px;height:44px;border-radius:50%;background:var(--lx-gold);color:var(--lx-on-gold);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;">${s.name[0]}</div>`}
             <p style="font-size:0.85rem;color:var(--text-color);margin-bottom:0.75rem;">${s.isPlaceholder ? s.quote : `“${s.quote}”`}</p>
-            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:${s.color};">${s.name}</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:var(--lx-ink);">${s.name}</div>
             <div style="font-size:0.72rem;color:var(--n-muted);">${s.role}</div>
           </div>
         </div>`).join('')}
@@ -804,12 +804,12 @@ function buildTab10() {
     { text:'They understood my vision quickly. The fashion site looks exactly like I imagined.', by:'Chisom, Abuja', stars:5 },
     { text:'CUDFIRM truly cares. I felt heard and guided all the way through the project.', by:'Grace, Rivers', stars:5 },
   ];
-  const starsHtml = (n) => Array(5).fill(0).map((_,i) => `<i class="bi bi-star-fill" style="color:${i<n?'#C8922A':'#ccc'};font-size:0.7rem;"></i>`).join('');
+  const starsHtml = (n) => Array(5).fill(0).map((_,i) => `<i class="bi bi-star-fill" style="color:${i<n?'var(--lx-gold-ink)':'var(--lx-line)'};font-size:0.7rem;"></i>`).join('');
 
   return `
   <section id="tab10" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Love Notes</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Short, honest reviews from the community. Real people, real results.
     </p>
     <div class="row g-3 stagger-children">
@@ -842,7 +842,7 @@ function buildTab11() {
   return `
   <section id="tab11" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Local Guides</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       City-specific tips on how businesses in different Nigerian markets use their websites to win customers.
     </p>
     <div class="row g-3 stagger-children">
@@ -850,11 +850,11 @@ function buildTab11() {
         <div class="col-12 col-md-6">
           <div class="card p-3">
             <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
-              <div style="width:38px;height:38px;border-radius:10px;background:var(--n-forest);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;"><i class="bi ${g.icon}"></i></div>
-              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--n-forest);">${g.city}</div>
+              <div style="width:38px;height:38px;border-radius:10px;background:var(--lx-panel);color:var(--lx-on-panel);display:flex;align-items:center;justify-content:center;font-size:1.1rem;"><i class="bi ${g.icon}"></i></div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--lx-ink);">${g.city}</div>
             </div>
             <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.4rem;">
-              ${g.tips.map(tip => `<li style="font-size:0.8rem;display:flex;gap:0.5rem;"><i class="bi bi-check-circle-fill" style="color:var(--n-gold);flex-shrink:0;margin-top:2px;"></i>${tip}</li>`).join('')}
+              ${g.tips.map(tip => `<li style="font-size:0.8rem;display:flex;gap:0.5rem;"><i class="bi bi-check-circle-fill" style="color:var(--lx-gold-ink);flex-shrink:0;margin-top:2px;"></i>${tip}</li>`).join('')}
             </ul>
           </div>
         </div>`).join('')}
@@ -870,25 +870,25 @@ function buildTab11() {
 // ─────────────────────────────────────────────
 function buildTab12() {
   const sparks = [
-    { title:'5 Things Every Nigerian Business Website Must Have', tag:'Web Tips', icon:'bi-list-check', color:'#C8922A' },
-    { title:'Why Your Canva Link Is Not a Website', tag:'Education', icon:'bi-exclamation-circle', color:'#1A6B4A' },
-    { title:'How to Get Clients From Google Without Paying for Ads', tag:'SEO', icon:'bi-search', color:'#0B3D2E' },
-    { title:'Landing Page vs Full Website — Which One Do You Need?', tag:'Strategy', icon:'bi-layout-text-window', color:'#4D9E7A' },
-    { title:'How Much Does a Website Actually Cost in Nigeria (2025)', tag:'Pricing', icon:'bi-cash-coin', color:'#E8B84B' },
-    { title:'Build a Website for Your Food Business in One Week', tag:'How-To', icon:'bi-cup-hot', color:'#8B4513' },
+    { title:'5 Things Every Nigerian Business Website Must Have', tag:'Web Tips', icon:'bi-list-check', color:'var(--lx-gold-ink)' },
+    { title:'Why Your Canva Link Is Not a Website', tag:'Education', icon:'bi-exclamation-circle', color:'var(--lx-ink-2)' },
+    { title:'How to Get Clients From Google Without Paying for Ads', tag:'SEO', icon:'bi-search', color:'var(--lx-ink)' },
+    { title:'Landing Page vs Full Website — Which One Do You Need?', tag:'Strategy', icon:'bi-layout-text-window', color:'var(--lx-gold-ink)' },
+    { title:'How Much Does a Website Actually Cost in Nigeria (2025)', tag:'Pricing', icon:'bi-cash-coin', color:'var(--lx-gold-ink)' },
+    { title:'Build a Website for Your Food Business in One Week', tag:'How-To', icon:'bi-cup-hot', color:'var(--lx-gold-ink)' },
   ];
 
   return `
   <section id="tab12" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Web Tips 🔥</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Practical, no-fluff advice on websites, online presence, and growing your business digitally in Nigeria.
     </p>
     <div class="row g-3 stagger-children">
       ${sparks.map(s => `
         <div class="col-12 col-md-6">
           <div class="card p-3 d-flex flex-row align-items-center gap-3" style="cursor:pointer;transition:all 0.22s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-            <div style="width:44px;height:44px;border-radius:12px;background:${s.color}22;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:${s.color};flex-shrink:0;"><i class="bi ${s.icon}"></i></div>
+            <div style="width:44px;height:44px;border-radius:12px;background:color-mix(in srgb, ${s.color} 14%, transparent);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:${s.color};flex-shrink:0;"><i class="bi ${s.icon}"></i></div>
             <div>
               <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;margin-bottom:0.2rem;">${s.title}</div>
               <span class="tag orange">#${s.tag}</span>
@@ -928,15 +928,15 @@ function buildTab13() {
   return `
   <section id="tab13" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">FAQ</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Answers to the most common questions about working with CUDFIRM. Don't see your question here? Contact us directly.
     </p>
     <div class="d-flex flex-column gap-3 stagger-children">
       ${faqs.map((f, i) => `
         <div class="card p-3" style="cursor:pointer;" onclick="this.querySelector('.faq-answer').classList.toggle('d-none')">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--n-forest);">${f.q}</div>
-            <i class="bi bi-chevron-down" style="color:var(--n-gold);flex-shrink:0;"></i>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--lx-ink);">${f.q}</div>
+            <i class="bi bi-chevron-down" style="color:var(--lx-gold-ink);flex-shrink:0;"></i>
           </div>
           <div class="faq-answer d-none" style="margin-top:0.75rem;font-size:0.8rem;color:var(--n-muted);line-height:1.65;">${f.a}</div>
         </div>`).join('')}
@@ -952,16 +952,16 @@ function buildTab13() {
 // ─────────────────────────────────────────────
 function buildTab14() {
   const deals = [
-    { title:'Free Domain (.com.ng) for First 5 Clients', validity:'Limited — act fast', code:'CUDFIRM-DOMAIN', color:'#C8922A' },
-    { title:'₦10,000 Off Any Landing Page', validity:'New clients only', code:'NEWSITE10', color:'#0B3D2E' },
-    { title:'Free 3-Month Maintenance After Full Site', validity:'With business website order', code:'MAINTAIN3', color:'#1A6B4A' },
-    { title:'Free WhatsApp Business Setup', validity:'With any website order', code:'WA-FREE', color:'#4D9E7A' },
+    { title:'Free Domain (.com.ng) for First 5 Clients', validity:'Limited — act fast', code:'CUDFIRM-DOMAIN', color:'var(--lx-gold-ink)' },
+    { title:'₦10,000 Off Any Landing Page', validity:'New clients only', code:'NEWSITE10', color:'var(--lx-ink)' },
+    { title:'Free 3-Month Maintenance After Full Site', validity:'With business website order', code:'MAINTAIN3', color:'var(--lx-ink-2)' },
+    { title:'Free WhatsApp Business Setup', validity:'With any website order', code:'WA-FREE', color:'var(--lx-gold-ink)' },
   ];
 
   return `
   <section id="tab14" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Deals ✨</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Current promotions available to new and existing clients. Mention the code when you contact us to claim your offer.
     </p>
     <div class="row g-3 stagger-children">
@@ -971,7 +971,7 @@ function buildTab14() {
             <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.92rem;color:${d.color};margin-bottom:0.35rem;">${d.title}</div>
             <div style="font-size:0.75rem;color:var(--n-muted);margin-bottom:0.5rem;"><i class="bi bi-clock me-1"></i>${d.validity}</div>
             <div style="display:flex;align-items:center;gap:0.6rem;">
-              <code style="background:${d.color}18;color:${d.color};padding:0.25rem 0.7rem;border-radius:6px;font-weight:700;font-size:0.82rem;letter-spacing:0.05em;">${d.code}</code>
+              <code style="background:color-mix(in srgb, ${d.color} 10%, transparent);color:${d.color};padding:0.25rem 0.7rem;border-radius:6px;font-weight:700;font-size:0.82rem;letter-spacing:0.05em;">${d.code}</code>
               <button class="btn btn-sm btn-success" style="font-size:0.72rem;" onclick="copyToClipboard('${d.code}','Code copied: ${d.code} ✓')">Copy Code</button>
             </div>
           </div>
@@ -991,7 +991,7 @@ function buildTab15() {
   <section id="tab15" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Community</span></h6>
     <div class="card mb-3">
-      <div class="card-header"><h3><i class="bi bi-megaphone me-1" style="color:var(--n-gold)"></i>Announcement</h3></div>
+      <div class="card-header"><h3><i class="bi bi-megaphone me-1" style="color:var(--lx-gold-ink)"></i>Announcement</h3></div>
       <div class="card-content">
         <p style="font-size:0.88rem;">Welcome to the CUDFIRM community! We are building a space for Nigerian business owners who want better online presence. Share your journey, ask questions, and support each other.</p>
         <span class="tag green">#Community</span><span class="tag orange">#Websites</span><span class="tag gray">#Nigeria</span>
@@ -1015,7 +1015,7 @@ function buildTab16() {
   return `
   <section id="tab16" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Submit A Tip</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       Know a web design trick, business tool, or resource that other small business owners in Nigeria should know about? Share it here.
     </p>
     <div class="card">
@@ -1054,7 +1054,7 @@ function buildTab17() {
   return `
   <section id="tab17" class="tab-content view p-3">
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">Why CUDFIRM</span></h6>
-    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--n-gold);border-radius:8px;font-size:0.83rem;color:var(--n-forest);padding:0.7rem 1rem;">
+    <p class="alert mb-3" style="background:var(--n-gold-pale);border-left:4px solid var(--lx-gold-deep);border-radius:8px;font-size:0.83rem;color:var(--lx-ink);padding:0.7rem 1rem;">
       A good website should not only look fine. It should help your business, save you time and give you proper control after it goes live.
     </p>
     <div class="row g-3 stagger-children">
@@ -1062,8 +1062,8 @@ function buildTab17() {
         <div class="col-12 col-md-6">
           <div class="card p-3 h-100">
             <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem;">
-              <div style="width:40px;height:40px;border-radius:10px;background:var(--n-jade);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;"><i class="bi ${r.icon}"></i></div>
-              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--n-forest);">${r.title}</div>
+              <div style="width:40px;height:40px;border-radius:10px;background:var(--lx-panel-3);color:var(--lx-on-panel);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;"><i class="bi ${r.icon}"></i></div>
+              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--lx-ink);">${r.title}</div>
             </div>
             <p style="font-size:0.78rem;color:var(--n-muted);margin:0;">${r.desc}</p>
           </div>
@@ -1091,9 +1091,9 @@ function buildTab20() {
     <h6 class="sticky-top py-2"><span class="badge text-bg-primary">About CUDFIRM</span></h6>
 
     <!-- Mission statement -->
-    <div class="card card-section mb-3" style="border-left:4px solid var(--n-gold);">
+    <div class="card card-section mb-3" style="border-left:4px solid var(--lx-gold-deep);">
       <div class="card-content">
-        <p style="font-size:1rem;font-family:'Syne',sans-serif;font-weight:700;color:var(--n-forest);margin-bottom:0.75rem;line-height:1.55;">
+        <p style="font-size:1rem;font-family:'Syne',sans-serif;font-weight:700;color:var(--lx-ink);margin-bottom:0.75rem;line-height:1.55;">
           Every Business Deserves A Website It Can Manage And Grow
         </p>
         <p style="font-size:0.85rem;color:var(--n-muted);line-height:1.7;margin:0;">
@@ -1105,7 +1105,7 @@ function buildTab20() {
     <!-- Story -->
     <div class="card card-section mb-3">
       <div class="card-header">
-        <h3><i class="bi bi-flag me-1" style="color:var(--n-gold)"></i>Our Story</h3>
+        <h3><i class="bi bi-flag me-1" style="color:var(--lx-gold-ink)"></i>Our Story</h3>
       </div>
       <div class="card-content">
         <p style="font-size:0.85rem;color:var(--n-muted);line-height:1.75;margin-bottom:0.75rem;">
@@ -1123,7 +1123,7 @@ function buildTab20() {
     <!-- Values -->
     <div class="card card-section mb-3">
       <div class="card-header">
-        <h3><i class="bi bi-stars me-1" style="color:var(--n-gold)"></i>What We Stand For</h3>
+        <h3><i class="bi bi-stars me-1" style="color:var(--lx-gold-ink)"></i>What We Stand For</h3>
       </div>
       <div class="card-content">
         <div class="row g-3">
@@ -1131,8 +1131,8 @@ function buildTab20() {
             <div class="col-12 col-md-6">
               <div class="card p-3 h-100">
                 <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem;">
-                  <div style="width:40px;height:40px;border-radius:10px;background:var(--n-jade);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;"><i class="bi ${v.icon}"></i></div>
-                  <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--n-forest);">${v.title}</div>
+                  <div style="width:40px;height:40px;border-radius:10px;background:var(--lx-panel-3);color:var(--lx-on-panel);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;"><i class="bi ${v.icon}"></i></div>
+                  <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--lx-ink);">${v.title}</div>
                 </div>
                 <p style="font-size:0.78rem;color:var(--n-muted);margin:0;">${v.desc}</p>
               </div>
@@ -1144,7 +1144,7 @@ function buildTab20() {
     <!-- Quick facts -->
     <div class="card card-section mb-3">
       <div class="card-header">
-        <h3><i class="bi bi-info-circle me-1" style="color:var(--n-gold)"></i>Quick Facts</h3>
+        <h3><i class="bi bi-info-circle me-1" style="color:var(--lx-gold-ink)"></i>Quick Facts</h3>
       </div>
       <div class="card-content">
         <div class="row g-3 text-center">
@@ -1156,7 +1156,7 @@ function buildTab20() {
           ].map(f => `
             <div class="col-6 col-md-3">
               <div class="card p-3">
-                <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.95rem;color:var(--n-forest);margin-bottom:0.2rem;">${f.value}</div>
+                <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.95rem;color:var(--lx-ink);margin-bottom:0.2rem;">${f.value}</div>
                 <div style="font-size:0.7rem;color:var(--n-muted);">${f.label}</div>
               </div>
             </div>`).join('')}
@@ -1213,11 +1213,11 @@ function buildExploreContent() {
       </div>
       <aside class="d-none d-lg-block col-lg-4 col-xl-3">
         <div id="disclaimer-content-desktop" class="p-4 rounded-3 sticky-top" style="top:70px;">
-          <h3 class="h5 fw-bold border-bottom pb-2 mb-3" style="color:var(--n-forest);">About Our Portfolio</h3>
+          <h3 class="h5 fw-bold border-bottom pb-2 mb-3" style="color:var(--lx-ink);">About Our Portfolio</h3>
           <div class="disclaimer-text">
             <p style="font-size:0.8rem;">These are websites built by CUDFIRM for real Nigerian businesses. Demo projects are marked — real client sites link to the live version.</p>
             <p style="font-size:0.8rem;">Want your business here? We can build you a site starting from ₦50,000.</p>
-            <p style="font-size:0.8rem;"><span style="color:var(--n-jade);font-weight:700;">GREEN</span> tags are live client sites. <span style="color:#C8922A;font-weight:700;">GOLD</span> tags are demo projects.</p>
+            <p style="font-size:0.8rem;"><span style="color:var(--lx-ink);font-weight:700;">DARK</span> tags are live client sites. <span style="color:var(--lx-gold-ink);font-weight:700;">GOLD</span> tags are demo projects.</p>
           </div>
           <div class="position-relative mt-3">
             <i class="bi bi-search position-absolute text-secondary" style="left:10px;top:50%;transform:translateY(-50%);font-size:0.8rem;"></i>
@@ -1236,8 +1236,8 @@ function buildForumContent() {
   const brands = ['CUDFIRM','Barber','Fashion','Food','Coach','Photo','Solar','Tutor','Health','Logistics','Events','Design'];
   const brandCards = brands.map((b, i) => `
     <div class="s-card">
-      <img src="https://placehold.co/80x80/${['0B3D2E','C8922A','1A6B4A','4D9E7A','E8B84B','8B4513','191970','5f9ea0','A52A2A','2F4F4F','8B008B','3A4035'][i % 12]}/fff?text=${b[0]}" alt="${b}" onerror="this.src='https://placehold.co/80x80/0B3D2E/C8922A?text=N'" />
-      <div class="s-name"><span class="badge" style="background:rgba(11,61,46,0.12);color:var(--n-jade);font-size:0.55rem;">${b}</span></div>
+      <img src="https://placehold.co/80x80/${['0B3D2E','C8922A','1A6B4A','4D9E7A','E8B84B','8B4513','191970','5f9ea0','A52A2A','2F4F4F','8B008B','3A4035'][i % 12]}/fff?text=${b[0]}" alt="${b}" onerror="this.src='https://placehold.co/80x80/282726/CBB48F?text=N'" />
+      <div class="s-name"><span class="badge" style="background:rgba(var(--lx-ink-rgb),0.10);color:var(--lx-ink);font-size:0.55rem;">${b}</span></div>
     </div>`
   ).join('');
 
@@ -2090,14 +2090,14 @@ function initServiceFinder() {
   if (!grid) return;
 
   const portfolioItems = [
-    { name:'CUDFIRM Group Site', type:'Multi-Page Business', img:'https://placehold.co/300x200/0B3D2E/C8922A?text=CUDFIRM', link:'https://cudfirm.pages.dev', tags:['Business','Live Site'], search:'cudfirm business multi page' },
-    { name:'Barber Shop Landing Page', type:'Landing Page Demo', img:'https://placehold.co/300x200/1A6B4A/fff?text=Barber+Shop', link:'#', tags:['Barber','Landing Page','Demo'], search:'barber salon hair landing page' },
-    { name:'Fashion Designer Portfolio', type:'Portfolio Site Demo', img:'https://placehold.co/300x200/C8922A/fff?text=Fashion+Portfolio', link:'#', tags:['Fashion','Portfolio','Demo'], search:'fashion designer adire clothing portfolio' },
-    { name:'Food Vendor Site', type:'Landing Page Demo', img:'https://placehold.co/300x200/E8B84B/0B3D2E?text=Food+Vendor', link:'#', tags:['Food','Catering','Demo'], search:'food vendor catering restaurant delivery' },
-    { name:'Life Coach Site', type:'Service Site Demo', img:'https://placehold.co/300x200/4D9E7A/fff?text=Life+Coach', link:'#', tags:['Coach','Services','Demo'], search:'coach consultant trainer wellness' },
-    { name:'Photography Portfolio', type:'Portfolio Site Demo', img:'https://placehold.co/300x200/8B4513/fff?text=Photography', link:'#', tags:['Photography','Portfolio','Demo'], search:'photographer photography portfolio gallery' },
-    { name:'Solar Business Site', type:'Business Site Demo', img:'https://placehold.co/300x200/191970/fff?text=Solar+Energy', link:'#', tags:['Solar','Energy','Demo'], search:'solar energy inverter installation business' },
-    { name:'Your Business Here', type:'Get Started Today', img:'https://placehold.co/300x200/3A4035/fff?text=Your+Business', link:'connect-content', tags:['Custom','New'], search:'custom new business website' },
+    { name:'CUDFIRM Group Site', type:'Multi-Page Business', img:'https://placehold.co/300x200/282726/CBB48F?text=CUDFIRM', link:'https://cudfirm.pages.dev', tags:['Business','Live Site'], search:'cudfirm business multi page' },
+    { name:'Barber Shop Landing Page', type:'Landing Page Demo', img:'https://placehold.co/300x200/323131/F3E6D2?text=Barber+Shop', link:'#', tags:['Barber','Landing Page','Demo'], search:'barber salon hair landing page' },
+    { name:'Fashion Designer Portfolio', type:'Portfolio Site Demo', img:'https://placehold.co/300x200/CBB48F/141312?text=Fashion+Portfolio', link:'#', tags:['Fashion','Portfolio','Demo'], search:'fashion designer adire clothing portfolio' },
+    { name:'Food Vendor Site', type:'Landing Page Demo', img:'https://placehold.co/300x200/E6D0AC/282726?text=Food+Vendor', link:'#', tags:['Food','Catering','Demo'], search:'food vendor catering restaurant delivery' },
+    { name:'Life Coach Site', type:'Service Site Demo', img:'https://placehold.co/300x200/4D4C4B/F3E6D2?text=Life+Coach', link:'#', tags:['Coach','Services','Demo'], search:'coach consultant trainer wellness' },
+    { name:'Photography Portfolio', type:'Portfolio Site Demo', img:'https://placehold.co/300x200/533E27/F3E6D2?text=Photography', link:'#', tags:['Photography','Portfolio','Demo'], search:'photographer photography portfolio gallery' },
+    { name:'Solar Business Site', type:'Business Site Demo', img:'https://placehold.co/300x200/141312/F3E6D2?text=Solar+Energy', link:'#', tags:['Solar','Energy','Demo'], search:'solar energy inverter installation business' },
+    { name:'Your Business Here', type:'Get Started Today', img:'https://placehold.co/300x200/1F1E1D/F3E6D2?text=Your+Business', link:'connect-content', tags:['Custom','New'], search:'custom new business website' },
   ];
 
   function renderCards(filter) {
@@ -2110,7 +2110,7 @@ function initServiceFinder() {
       ? filtered.map(p => `
           <div class="col" data-search-text="${p.search}">
             <div class="card h-100" style="overflow:hidden;cursor:pointer;" onclick="${p.link.startsWith('http') ? `window.open('${p.link}','_blank')` : `openTab(event,'${p.link}')`}">
-              <img src="${p.img}" alt="${p.name}" style="width:100%;height:130px;object-fit:cover;" loading="lazy" onerror="this.src='https://placehold.co/300x200/0B3D2E/C8922A?text=CUDFIRM'" />
+              <img src="${p.img}" alt="${p.name}" style="width:100%;height:130px;object-fit:cover;" loading="lazy" onerror="this.src='https://placehold.co/300x200/282726/CBB48F?text=CUDFIRM'" />
               <div style="padding:0.75rem;">
                 <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;margin-bottom:0.2rem;">${p.name}</div>
                 <div style="font-size:0.7rem;color:var(--n-muted);margin-bottom:0.4rem;">${p.type}</div>

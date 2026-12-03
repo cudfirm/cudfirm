@@ -1,3 +1,6 @@
+## Luxe theme
+- Public site re-themed (docs/LUXE_THEME.md).
+
 ## App-style upgrade (PWA)
 - Installable app: `manifest.webmanifest`, brand icons in `img/`, `sw.js` (network-first, so updates are never stuck behind a cache; dashboard, client portal and Supabase calls are never intercepted), `offline.html`, `_headers`, `js/pwa.js` (install button, banner and iOS guide).
 - Shared shell: `css/app-shell.css`, `js/app-shell.js` (bottom navigation on portfolio/blog, Blog added to the homepage bottom bar, page transitions, safe-area spacing).

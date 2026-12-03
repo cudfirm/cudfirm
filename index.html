@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-NG" data-theme="light">
 <head>
+  <link rel="stylesheet" href="css/luxe-tokens.css" />
 
 <!--
   COPYRIGHT AND INTELLECTUAL PROPERTY NOTICE
@@ -120,7 +121,8 @@
   -->
   <link rel="stylesheet" type="text/css" href="css/modals.css" />
 
-  <meta name="theme-color" content="#0B3D2E" />
+  <meta name="theme-color" content="#282726" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
 
   <!-- Installable app (PWA) -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -137,6 +139,7 @@
   <link rel="stylesheet" href="css/app-shell.css" />
   <!-- Emerald visual layer (presentation only; loads last) -->
   <link rel="stylesheet" href="css/emerald.css" />
+  <link rel="stylesheet" href="css/luxe-theme.css" />
 </head>
 
 <body>
@@ -241,11 +244,11 @@
         <small style="font-size:10px;color:#fff;letter-spacing:.5px;">Online Now</small>
       </div>
       <div class="widget col custom-slate-gradient d-flex flex-column align-items-center justify-content-center gap-1">
-        <i class="bi bi-geo-alt-fill" style="color:#C8922A;font-size:1.1rem;" aria-hidden="true"></i>
+        <i class="bi bi-geo-alt-fill" style="color:var(--lx-gold-ink);font-size:1.1rem;" aria-hidden="true"></i>
         <small style="font-size:9px;color:#fff;text-align:center;">Lagos,<br>Nigeria</small>
       </div>
       <div class="widget col custom-slate-gradient d-flex flex-column align-items-center justify-content-center gap-1">
-        <i class="bi bi-patch-check-fill" style="color:#C8922A;font-size:1.1rem;" aria-hidden="true"></i>
+        <i class="bi bi-patch-check-fill" style="color:var(--lx-gold-ink);font-size:1.1rem;" aria-hidden="true"></i>
         <small style="font-size:9px;color:#fff;text-align:center;">Verified<br>Brand</small>
       </div>
     </div>
@@ -315,8 +318,8 @@
             CUDFIRM is a professional web design studio based in Lagos, Nigeria. We build websites for small businesses, professionals, and growing brands.
           </p>
           <p>
-            Portfolio items marked <span class="text-teal-dark-1 fw-semibold" style="color:#1A6B4A;">GREEN</span> are live client sites.
-            Items marked <span style="color:#C8922A;font-weight:600;">GOLD</span> are demo projects.
+            Portfolio items marked <span class="fw-semibold" style="color:var(--lx-ink);">DARK</span> are live client sites.
+            Items marked <span style="color:var(--lx-gold-ink);font-weight:600;">GOLD</span> are demo projects.
           </p>
           <p>
             Interested in having your business featured here? <strong>Contact us to get started.</strong>

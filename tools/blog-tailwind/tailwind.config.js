@@ -6,8 +6,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "brand-bg": "#FDFBF7", "brand-dark": "#0F2218", "brand-accent": "#D4AF37",
-        "brand-sec": "#E8E6E1", "brand-text": "#1F2937",
+        // Luxe palette: roles live in css/luxe-tokens.css (rgb triplets so /alpha utilities keep working).
+        "brand-bg": "rgb(var(--lx-brand-bg-rgb) / <alpha-value>)",
+        "brand-dark": "rgb(var(--lx-brand-dark-rgb) / <alpha-value>)",
+        "brand-accent": "rgb(var(--lx-brand-accent-rgb) / <alpha-value>)",
+        "brand-sec": "rgb(var(--lx-brand-sec-rgb) / <alpha-value>)",
+        "brand-text": "rgb(var(--lx-brand-text-rgb) / <alpha-value>)",
       },
       fontFamily: { sans: ["Outfit", "sans-serif"], serif: ["Playfair Display", "serif"] },
       animation: { ticker: "ticker 40s linear infinite", "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite" },

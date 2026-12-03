@@ -39,9 +39,9 @@ html[data-theme-radius="medium"] { --theme-radius-sm: 8px; --theme-radius-md: 14
 html[data-theme-radius="large"] { --theme-radius-sm: 14px; --theme-radius-md: 22px; --theme-radius-lg: 30px; }
 
 html[data-theme-shadow="none"] { --theme-card-shadow: none; --shadow-sm: none; --shadow-md: none; }
-html[data-theme-shadow="soft"] { --theme-card-shadow: 0 5px 15px rgba(11,61,46,.08); }
-html[data-theme-shadow="medium"] { --theme-card-shadow: 0 10px 24px rgba(11,61,46,.13); }
-html[data-theme-shadow="strong"] { --theme-card-shadow: 0 18px 42px rgba(11,61,46,.20); }
+html[data-theme-shadow="soft"] { --theme-card-shadow: 0 5px 15px rgba(var(--lx-shadow-rgb),.08); }
+html[data-theme-shadow="medium"] { --theme-card-shadow: 0 10px 24px rgba(var(--lx-shadow-rgb),.13); }
+html[data-theme-shadow="strong"] { --theme-card-shadow: 0 18px 42px rgba(var(--lx-shadow-rgb),.20); }
 
 html[data-theme-container="narrow"] { --theme-container-max: 980px; }
 html[data-theme-container="standard"] { --theme-container-max: 1180px; }

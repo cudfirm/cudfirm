@@ -555,7 +555,7 @@
     const candidate = text(value).trim();
     return /^(#[0-9a-f]{3,8}|rgb\([^)]*\)|rgba\([^)]*\)|hsl\([^)]*\)|hsla\([^)]*\))$/i.test(candidate)
       ? candidate
-      : '#0B3D2E';
+      : '#CBB48F';
   }
 
   function renderTestimonials({ mount, data, site }) {
