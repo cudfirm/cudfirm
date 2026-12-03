@@ -112,14 +112,6 @@
     body.appendChild(mk("div", "pf-cat", p.industry + (p.type ? " \u00B7 " + p.type : "")));
     if (p.problem) { var a = mk("p", "pf-modal-text"); a.appendChild(mk("strong", null, "Problem: ")); a.appendChild(document.createTextNode(p.problem)); body.appendChild(a); }
     if (p.solution) { var b = mk("p", "pf-modal-text"); b.appendChild(mk("strong", null, "Solution: ")); b.appendChild(document.createTextNode(p.solution)); body.appendChild(b); }
-    if (p.mobileSrc) {
-      var mv = mk("div", "pf-modal-mobile");
-      var mi = document.createElement("img");
-      mi.alt = "Mobile view of " + p.name; mi.loading = "lazy"; mi.decoding = "async"; mi.src = p.mobileSrc;
-      mi.addEventListener("error", function () { mv.remove(); });
-      mv.appendChild(mk("span", "pf-cat", "Mobile view")); mv.appendChild(mi);
-      body.appendChild(mv);
-    }
     var actions = mk("div", "pf-modal-actions");
     if (typeof window.openServiceRequest === "function") {
       var req = mk("button", "pf-btn pf-btn-wide", "Request a site like this"); req.type = "button";

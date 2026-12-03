@@ -13,15 +13,21 @@ let originalSectionsInOrder = [];
 let activeTabIdBeforeSearch = null;
 
 const ALL_TAB_IDS = [
-  'tab1','tab2','tab3','tab4','tab5','tab9','tab13','tab17','tab20',
+  'tab1','tab2','tab3','tab4','tab17','tab13','tab20',
   'explore-content','connect-content'
 ];
+
+// Merged tabs: "Who We Help" + "Benefits" live in tab2, "Why CUDFIRM" + "Our Process" live in tab17.
+// The old ids (tab9, tab5) stay valid as aliases, so saved links, the last-opened tab, CMS navigation
+// rows and openTab('tab5') calls keep working; they open the merged tab and scroll to their section.
+const TAB_ALIASES = { tab9: 'tab2', tab5: 'tab17' };
+const MERGED_TAB_LABELS = { tab2: 'Who We Help & Benefits', tab17: 'Why CUDFIRM & Process' };
 let currentTabIndex = 2;
 
 const TAB_NAMES = {
-  'tab1':'Home','tab2':'Who We Help','tab3':'Services','tab4':'Portfolio',
-  'tab5':'Our Process','tab9':'Benefits','tab13':'FAQ',
-  'tab17':'Why CUDFIRM','tab20':'About Us',
+  'tab1':'Home','tab2':'Who We Help & Benefits','tab3':'Services','tab4':'Portfolio',
+  'tab5':'Why CUDFIRM & Process','tab9':'Who We Help & Benefits','tab13':'FAQ',
+  'tab17':'Why CUDFIRM & Process','tab20':'About Us',
   'explore-content':'Portfolio','connect-content':'Get A Quote'
 };
 
@@ -34,10 +40,8 @@ const SIDEBAR_TABS = [
   { id: 'tab1',            label: 'Home' },
   { id: 'tab3',            label: 'Services' },
   { id: 'tab4',            label: 'Portfolio' },
-  { id: 'tab2',            label: 'Who We Help' },
-  { id: 'tab5',            label: 'Our Process' },
-  { id: 'tab17',           label: 'Why CUDFIRM' },
-  { id: 'tab9',            label: 'Benefits' },
+  { id: 'tab2',            label: 'Who We Help & Benefits' },
+  { id: 'tab17',           label: 'Why CUDFIRM & Process' },
   { id: 'tab13',           label: 'FAQ' },
   { id: 'tab20',           label: 'About Us' },
   { id: 'connect-content', label: 'Get A Quote', badge: 'hot' },
@@ -115,19 +119,30 @@ function updateMobileTabStrip(activeTabId) {
   });
 }
 
+// Folds a second tab's content into the first tab as a titled sub-section. The sub-section keeps its
+// original id (and its children as direct children) so existing selectors, the template mount (#tab9)
+// and CMS-driven content keep working.
+function mergeTabSections(primaryHtml, secondaryHtml, subId) {
+  const inner = secondaryHtml
+    .replace(/^\s*<section id="[^"]*" class="tab-content view p-3">/, '')
+    .replace(/<\/section>\s*$/, '')
+    .replace('class="sticky-top py-2"', 'class="py-2 lx-sub-title"');
+  const primary = primaryHtml
+    .replace(/\s*<button class="view-more-btn[^>]*>[\s\S]*?<\/button>\s*<\/section>\s*$/, '\n  </section>');
+  return primary.replace(/<\/section>\s*$/, `\n    <div id="${subId}" class="lx-subsection">${inner}</div>\n  </section>`);
+}
+
 function buildAllSections() {
   const main = document.getElementById('contentMain');
   if (!main) return;
 
   const sections = [
     buildTab1(),
-    buildTab2(),
+    mergeTabSections(buildTab2(), buildTab9(), 'tab9'),   // Who We Help + Benefits
     buildTab3(),
     buildTab4(),
-    buildTab5(),
-    buildTab9(),
+    mergeTabSections(buildTab17(), buildTab5(), 'tab5'),  // Why CUDFIRM + Our Process
     buildTab13(),
-    buildTab17(),
     buildTab20(),
     buildExploreContent(),
     buildConnectContent(),
@@ -1404,6 +1419,8 @@ function buildConnectContent() {
 // CORE TAB SWITCHING
 // =============================================
 function openTab(event, tabId) {
+  const requestedTabId = tabId;
+  tabId = TAB_ALIASES[tabId] || tabId;
   const appContainer = document.querySelector('.app-container');
   const searchInput = document.getElementById('searchInput');
   const clearSearchBtn = document.getElementById('clearSearchBtn');
@@ -1434,6 +1451,12 @@ function openTab(event, tabId) {
     targetContent.style.display = 'block';
     if (targetContent.classList.contains('view')) {
       animateView(targetContent);
+    }
+    if (requestedTabId !== tabId) {
+      setTimeout(() => {
+        const sub = document.getElementById(requestedTabId);
+        if (sub && sub.scrollIntoView) sub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 140);
     }
   }
 
@@ -2228,6 +2251,20 @@ document.addEventListener('DOMContentLoaded', async function () {
       sidebarRows.forEach(n => SIDEBAR_TABS.push({ id: n.tab_id, label: n.label, badge: n.badge || undefined }));
     }
   }
+
+  // Merged tabs: fold CMS navigation rows that still point at tab5 / tab9 into their merged tab
+  // (no duplicates, merged labels), whether the rows came from the CMS or the hardcoded list.
+  (function normaliseSidebarTabs() {
+    const seen = new Set(), out = [];
+    SIDEBAR_TABS.forEach(t => {
+      const id = TAB_ALIASES[t.id] || t.id;
+      if (seen.has(id)) return;
+      seen.add(id);
+      out.push(Object.assign({}, t, { id }, MERGED_TAB_LABELS[id] ? { label: MERGED_TAB_LABELS[id] } : {}));
+    });
+    SIDEBAR_TABS.length = 0;
+    out.forEach(t => SIDEBAR_TABS.push(t));
+  })();
 
   // STEP 1: Render structural UI
   renderSidebarTabs();

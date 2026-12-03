@@ -1,3 +1,7 @@
+## Single preview + merged tabs
+- Portfolio preview (tab and portfolio.html) now shows one website screenshot; the mobile view and its dashboard upload field are removed from all code (including the stale `css/script.js` copy, now deleted). The `mobile_image_url` column is untouched; optional `supabase/021_drop_portfolio_mobile_image.sql` drops it.
+- Tabs merged: Who We Help + Benefits (tab2), Why CUDFIRM + Our Process (tab17). Old ids tab9/tab5 still work as links and scroll to their section.
+
 ## Luxe theme
 - Public site re-themed (docs/LUXE_THEME.md).
 

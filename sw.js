@@ -10,7 +10,7 @@
  * To ship a new version of the site you do not need to change anything here: network-first means
  * visitors get new files on their next load. Bump VERSION only to force-clear old caches.
  */
-const VERSION = "v3-luxe";
+const VERSION = "v5-luxe";
 const SHELL = "cudfirm-shell-" + VERSION;
 const RUNTIME = "cudfirm-runtime-" + VERSION;
 const RUNTIME_MAX = 150;

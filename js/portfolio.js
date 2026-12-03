@@ -65,7 +65,7 @@
     return {
       name: row.name, industry: industry, type: String(row.project_type || "").trim(),
       problem: row.problem || "", solution: row.solution || "",
-      src: imageOf(row.image_url), mobileSrc: imageOf(row.mobile_image_url),
+      src: imageOf(row.image_url),
       link: linkOf(row), tab: "", tags: tags, cats: cats,
       live: !!row.is_live, hasBadge: true, featured: !!row.featured_home, el: null
     };

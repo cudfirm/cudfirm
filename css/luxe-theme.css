@@ -163,3 +163,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 .view-title, .under-construction, .under-construction h3, .under-construction p, .search-no-results { color: var(--lx-canvas-ink); }
 .under-construction i, .em-home-btn { color: var(--lx-canvas-accent); }
 .sector-card, .stat-card, .quote-card { background: var(--lx-card-bg); border: 1px solid var(--lx-edge); box-shadow: var(--lx-bevel-sm); color: var(--lx-ink); }
+
+/* ---------- 12. Merged tabs: second section inside a tab ---------- */
+.lx-subsection { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--lx-edge); box-shadow: 0 -1px 0 rgba(var(--lx-gold-rgb), .10); scroll-margin-top: 1rem; }
+.lx-sub-title { margin: 0 0 .6rem; }

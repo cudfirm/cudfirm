@@ -275,3 +275,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [data-theme="dark"] .app-container,
 [data-theme="dark"] .content-area,
 [data-theme="dark"] .content-main { background-color: var(--dm-bg, var(--lx-panel-deep)); }
+
+/* Single website preview: one image that fits every screen (phones: full width; tablets/desktops: a larger dialog) */
+.pf-modal-preview img { object-position: center top; }
+@media (min-width: 768px) {
+  .pf-modal { max-width: 720px; }
+}
+@media (min-width: 1200px) {
+  .pf-modal { max-width: 860px; }
+}
+@media (max-width: 480px) {
+  .pf-overlay { padding: 8px; align-items: flex-end; }
+  .pf-modal { max-height: 92dvh; border-radius: 20px 20px 14px 14px; }
+}
